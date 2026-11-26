@@ -1,44 +1,29 @@
 ---
-title: "Chia sẻ, đóng góp ý kiến"
-date: 2024-01-01
+title: "Chia sẻ và góp ý"
+date: 2026-11-13
 weight: 7
 chapter: false
-pre: " <b> 7. </b> "
+pre: " <b>7.</b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
->Tại đây bạn có thể tự do đóng góp ý kiến cá nhân về những trải nghiệm khi tham gia chương trình First Cloud AI Journey, giúp team FCAJ cải thiện những vấn đề còn thiếu sót dựa trên các hạng mục sau:
+## Môi trường học tập
 
-### Đánh giá chung
+Nếu có bạn bè hỏi về First Cloud AI Journey, mình chắc chắn sẽ khuyên các bạn tham gia. Điều khiến mình ấn tượng nhất là tinh thần cởi mở và ham học hỏi ở đây. Trong suốt thời gian cùng nhóm xây dựng **Ownword**, mình luôn cảm thấy thoải mái khi đặt câu hỏi hay trao đổi ý tưởng, nhờ vậy những buổi gỡ lỗi căng thẳng cũng trở thành dịp cả nhóm cùng học thêm được điều mới.
 
-**1. Môi trường làm việc**  
-Môi trường làm việc rất thân thiện và cởi mở. Các thành viên trong FCAJ luôn sẵn sàng hỗ trợ khi mình gặp khó khăn, kể cả ngoài giờ làm việc. Không gian làm việc gọn gàng, thoải mái, giúp mình tập trung tốt hơn. Tuy nhiên, mình nghĩ có thể bổ sung thêm một số buổi giao lưu hoặc team bonding để mọi người hiểu nhau hơn.
+## Sự đồng hành của mentor và các anh chị admin
 
-**2. Sự hỗ trợ của mentor / team admin**  
-Mentor hướng dẫn rất chi tiết, giải thích rõ ràng khi mình chưa hiểu và luôn khuyến khích mình đặt câu hỏi. Team admin hỗ trợ các thủ tục, tài liệu và tạo điều kiện để mình làm việc thuận lợi. Mình đánh giá cao việc mentor cho phép mình thử và tự xử lý vấn đề thay vì chỉ đưa đáp án.
+Mỗi khi nhóm gặp vướng mắc, mentor và các anh chị admin luôn sẵn sàng dành thời gian hỗ trợ. Các anh chị rất kiên nhẫn giải thích lại những phần mình chưa nắm vững, giúp mình mạnh dạn hỏi sâu hơn để hiểu đúng bản chất. Đặc biệt, những góp ý dành cho Ownword luôn đi thẳng vào vấn đề và rất cụ thể, giúp nhóm biết rõ bước tiếp theo cần cải thiện ở đâu.
 
-**3. Sự phù hợp giữa công việc và chuyên ngành học**  
-Công việc mình được giao phù hợp với kiến thức mình đã học ở trường, đồng thời mở rộng thêm những mảng mới mà mình chưa từng được tiếp cận. Nhờ vậy, mình vừa củng cố kiến thức nền tảng, vừa học thêm kỹ năng thực tế.
+## Trưởng thành qua dự án Ownword
 
-**4. Cơ hội học hỏi & phát triển kỹ năng**  
-Trong quá trình thực tập, mình học được nhiều kỹ năng mới như sử dụng công cụ quản lý dự án, kỹ năng làm việc nhóm, và cả cách giao tiếp chuyên nghiệp trong môi trường công ty. Mentor cũng chia sẻ nhiều kinh nghiệm thực tế giúp mình định hướng tốt hơn cho sự nghiệp.
+Trải nghiệm đáng nhớ nhất với mình là được cùng đồng đội tự tay xử lý các sự cố thực tế trên AWS. Có những lần cả nhóm ngồi lần từng quyền IAM bị thiếu; chính quá trình cùng nhau tháo gỡ đó giúp mình hiểu sâu hơn cách các dịch vụ kết nối với nhau thay vì chỉ nhớ lý thuyết.
 
-**5. Văn hóa & tinh thần đồng đội**  
-Văn hóa công ty rất tích cực: mọi người tôn trọng lẫn nhau, làm việc nghiêm túc nhưng vẫn vui vẻ. Khi có dự án gấp, mọi người cùng nhau cố gắng, hỗ trợ không phân biệt vị trí. Điều này giúp mình cảm thấy mình là một phần của tập thể, dù chỉ là thực tập sinh.
+Khoảnh khắc mình tự hào nhất là lần đầu tiên Ownword được phát hành công khai. Sau nhiều tháng xây dựng tính năng, xử lý các tình huống phát sinh và hoàn thiện hạ tầng, cảm giác tự tay mở đường dẫn ứng dụng thật và thấy mọi luồng chạy mượt mà như kỳ vọng thực sự rất đáng nhớ.
 
-**6. Chính sách / phúc lợi cho thực tập sinh**  
-Công ty có hỗ trợ phụ cấp thực tập và tạo điều kiện về thời gian linh hoạt khi cần thiết. Ngoài ra, việc được tham gia các buổi đào tạo nội bộ là một điểm cộng lớn.
+## Ý nghĩa với định hướng nghề nghiệp
 
+Là sinh viên ngành Trí tuệ nhân tạo tại Đại học FPT, mục tiêu của mình là trở thành một kỹ sư AI. Thực tế cho thấy các sản phẩm AI không thể chỉ nằm trên notebook mà phải vận hành ổn định trên hạ tầng đám mây cùng xác thực, API và giám sát. Kỳ thực tập tại AWS và hành trình xây dựng Ownword đã giúp mình bước qua khoảng cách đó, hiểu rõ cần chuẩn bị gì để đưa một ứng dụng AI đến tay người dùng thật.
 
-### Một số câu hỏi khác
-- Điều bạn **hài lòng nhất** trong thời gian thực tập?  
-- Điều bạn nghĩ công ty **cần cải thiện** cho các thực tập sinh sau?  
-- Nếu giới thiệu cho bạn bè, bạn có **khuyên họ thực tập ở đây không**? Vì sao?  
+## Một góp ý nhỏ
 
-
-### Đề xuất & mong muốn
-- Bạn có đề xuất gì để cải thiện trải nghiệm trong kỳ thực tập?  
-- Bạn có muốn tiếp tục chương trình này trong tương lai?
-- Góp ý khác (tự do chia sẻ):
+Một vài bài hướng dẫn lab có phần giao diện hoặc thao tác hơi cũ so với AWS Console hiện tại, đôi lúc khiến nhóm mất thêm thời gian đối chiếu. Dù việc tự tìm cách khắc phục giúp tụi mình rèn khả năng tự gỡ lỗi, mình nghĩ nếu các bài lab được rà soát và cập nhật định kỳ hơn thì các bạn khóa sau sẽ tiếp cận thuận lợi hơn nhiều.

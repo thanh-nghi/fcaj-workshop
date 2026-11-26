@@ -1,125 +1,51 @@
 ---
-title: "Event 1"
-date: 2024-01-01
+title: "AWS Cloud and AI Day Hanoi 2026"
+date: 2026-11-13
 weight: 1
 chapter: false
-pre: " <b> 4.1. </b> "
+pre: " <b>4.1.</b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+| Thông tin | Chi tiết |
+|---|---|
+| Ngày | Thứ Ba, 29/09/2026 |
+| Hội nghị chính | Khách sạn JW Marriott Hà Nội |
+| Vai trò | Người tham dự tại điểm cầu theo dõi trực tiếp TP. Hồ Chí Minh |
 
-# Bài thu hoạch “GenAI-powered App-DB Modernization workshop”
+## Tổng quan sự kiện
 
-### Mục Đích Của Sự Kiện
+AWS Cloud and AI Day Hanoi 2026 quy tụ hơn 30 phiên chia sẻ chuyên môn cùng khu vực triển lãm và giới thiệu startup. Chương trình tại Hà Nội mở cửa từ 07:30, bắt đầu phiên keynote lúc 09:00 với sự góp mặt của Tiến sĩ Werner Vogels (CTO Amazon), chị Mai Le (Katalon) và ông Jens Lottner (CEO Techcombank), trước khi bước vào các phiên kỹ thuật từ 11:00 đến 17:00. Theo dõi từ điểm cầu TP. Hồ Chí Minh, mình ấn tượng với các bài chia sẻ thực tế về nền tảng phát triển nội bộ trên Amazon EKS của VPBank và hành trình đưa agentic AI từ bản demo ra môi trường vận hành thật.
 
-- Chia sẻ best practices trong thiết kế ứng dụng hiện đại
-- Giới thiệu phương pháp DDD và event-driven architecture
-- Hướng dẫn lựa chọn compute services phù hợp
-- Giới thiệu công cụ AI hỗ trợ development lifecycle
+{{< event-photo file="cloud_day_1.jpg" alt="Ảnh nhóm tại điểm cầu với màn hình đang chiếu chương trình hội nghị" caption="Tham dự điểm cầu TP. Hồ Chí Minh cùng các bạn trong chương trình." >}}
 
-### Danh Sách Diễn Giả
+## Những điểm rút ra đáng chú ý
 
-- **Jignesh Shah** - Director, Open Source Databases
-- **Erica Liu** - Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** - Assc. Specialist SA, Serverless Amazon Web Services
+### Lần theo dấu vết sự cố từ gateway xuống cơ sở dữ liệu
 
-### Nội Dung Nổi Bật
+Phần trình bày về sự cố đăng nhập của GoTymeX cho mình một góc nhìn rất thực tế về gỡ lỗi hệ thống phân tán. Triệu chứng ban đầu chỉ là lỗi HTTP 5xx tăng vọt ở tầng gateway, nhưng khi đối chiếu đồng thời metric, log, trace và các thay đổi gần nhất, đội ngũ phát hiện nguyên nhân gốc nằm ở một truy vấn bị treo do khóa metadata trên Aurora MySQL reader—làm nghẽn dây chuyền các dịch vụ phía trước.
 
-#### Đưa ra các ảnh hưởng tiêu cực của kiến trúc ứng dụng cũ
+Điểm mình đánh giá cao là ranh giới an toàn khi dùng AI hỗ trợ vận hành: AWS DevOps Agent chỉ được cấp quyền đọc để tổng hợp manh mối, còn quyết định can thiệp như dừng truy vấn vẫn do kỹ sư phê duyệt. Sau sáu tháng áp dụng, thời gian trung vị từ lúc phát cảnh báo đến khi khoanh vùng được nguyên nhân khả dĩ đầu tiên của GoTymeX giảm từ 34,5 phút xuống còn 10 phút.
 
-- Thời gian release sản phẩm lâu → Mất doanh thu/bỏ lỡ cơ hội
-- Hoạt động kém hiệu quả → Mất năng suất, tốn kém chi phí
-- Không tuân thủ các quy định về bảo mật → Mất an ninh, uy tín
+{{< event-photo file="cloud_day_2.jpg" alt="Slide chẩn đoán sự cố của GoTyme trên màn hình tại điểm cầu" caption="Phần trình diễn của GoTymeX truy vết lỗi từ tầng gateway xuống tận khóa dữ liệu trên Aurora MySQL." >}}
 
-#### Chuyển đổi sang kiến trúc ứng dụng mới - Microservice Architecture
+### Xác minh đúng định danh mà workload đang sử dụng
 
-Chuyển đổi thành hệ thống modular – từng chức năng là một **dịch vụ độc lập** giao tiếp với nhau qua **sự kiện** với 3 trụ cột cốt lõi:
+Từ bài tổng kết của anh Kha Van về Amazon EKS Pod Identity, mình rút ra một lưu ý quan trọng khi xử lý lỗi phân quyền: việc gắn IAM role vào Kubernetes service account chưa chắc đồng nghĩa ứng dụng đang dùng đúng role đó, nếu trong biến môi trường hoặc chuỗi tìm thông tin xác thực của AWS SDK tồn tại một nguồn khác ưu tiên cao hơn. Kiểm tra caller identity trực tiếp từ bên trong workload giúp phân biệt ngay lỗi thiếu quyền với lỗi nhận nhầm role.
 
-- **Queue Management**: Xử lý tác vụ bất đồng bộ
-- **Caching Strategy:** Tối ưu performance
-- **Message Handling:** Giao tiếp linh hoạt giữa services
+### Thiết kế cho chặng đường vận hành sau bản demo
 
-#### Domain-Driven Design (DDD)
+Một thông điệp xuyên suốt hội nghị là bản demo chạy được mới chỉ là điểm khởi đầu. Để đưa AI agent vào thực tế, nhóm phát triển cần xác định rõ ai chịu trách nhiệm vận hành, giới hạn quyền của agent tới đâu và nhật ký hành động được lưu ở đâu. Tương tự, các lựa chọn hạ tầng như AWS Direct Connect tại Hà Nội hay Hanoi Local Zone cũng cần xuất phát từ yêu cầu độ trễ thực tế, quy định lưu trữ dữ liệu và năng lực vận hành của đội ngũ.
 
-- **Phương pháp 4 bước**: Xác định domain events → sắp xếp timeline → identify actors → xác định bounded contexts
-- **Case study bookstore**: Minh họa cách áp dụng DDD thực tế
-- **Context mapping**: 7 patterns tích hợp bounded contexts
+## Liên hệ với Ownword
 
-#### Event-Driven Architecture
+Là sinh viên ngành AI, mình thường dễ tập trung vào độ chính xác của mô hình mà xem nhẹ phần theo dõi vận hành. Với Ownword, nếu người học gặp lỗi khi đăng nhập hay lưu từ vào WordBoard, hệ thống log cần ghi nhận rõ bước xảy ra lỗi, thời điểm và thành phần trả về lỗi nhưng tuyệt đối không lưu thông tin xác thực hay nội dung cá nhân. Nhờ vậy, nhóm có thể xác định nhanh vấn đề nằm ở Cognito, tầng API hay cơ sở dữ liệu RDS.
 
-- **3 patterns tích hợp**: Publish/Subscribe, Point-to-point, Streaming
-- **Lợi ích**: Loose coupling, scalability, resilience
-- **So sánh sync vs async**: Hiểu rõ trade-offs (sự đánh đổi)
+{{< event-photo file="cloud_day_3.jpg" alt="Thẻ tham dự ghi tên Lê Phan Thanh Nghi và FPT University" caption="Thẻ tham dự của mình tại AWS Cloud and AI Day Hanoi 2026." >}}
 
-#### Compute Evolution
+## Tài liệu tham khảo
 
-- **Shared Responsibility Model**: Từ EC2 → ECS → Fargate → Lambda
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value
-- **Functions vs Containers**: Criteria lựa chọn phù hợp
-
-#### Amazon Q Developer
-
-- **SDLC automation**: Từ planning đến maintenance
-- **Code transformation**: Java upgrade, .NET modernization
-- **AWS Transform agents**: VMware, Mainframe, .NET migration
-
-### Những Gì Học Được
-
-#### Tư Duy Thiết Kế
-
-- **Business-first approach**: Luôn bắt đầu từ business domain, không phải technology
-- **Ubiquitous language**: Importance của common vocabulary giữa business và tech teams
-- **Bounded contexts**: Cách identify và manage complexity trong large systems
-
-#### Kiến Trúc Kỹ Thuật
-
-- **Event storming technique**: Phương pháp thực tế để mô hình hóa quy trình kinh doanh
-- Sử dụng **Event-driven communication** thay vì synchronous calls
-- **Integration patterns**: Hiểu khi nào dùng sync, async, pub/sub, streaming
-- **Compute spectrum**: Criteria chọn từ VM → containers → serverless
-
-#### Chiến Lược Hiện Đại Hóa
-
-- **Phased approach**: Không rush, phải có roadmap rõ ràng
-- **7Rs framework**: Nhiều con đường khác nhau tùy thuộc vào đặc điểm của mỗi ứng dụng
-- **ROI measurement**: Cost reduction + business agility
-
-### Ứng Dụng Vào Công Việc
-
-- **Áp dụng DDD** cho project hiện tại: Event storming sessions với business team
-- **Refactor microservices**: Sử dụng bounded contexts để identify service boundaries
-- **Implement event-driven patterns**: Thay thế một số sync calls bằng async messaging
-- **Serverless adoption**: Pilot AWS Lambda cho một số use cases phù hợp
-- **Try Amazon Q Developer**: Integrate vào development workflow để boost productivity
-
-### Trải nghiệm trong event
-
-Tham gia workshop **“GenAI-powered App-DB Modernization”** là một trải nghiệm rất bổ ích, giúp tôi có cái nhìn toàn diện về cách hiện đại hóa ứng dụng và cơ sở dữ liệu bằng các phương pháp và công cụ hiện đại. Một số trải nghiệm nổi bật:
-
-#### Học hỏi từ các diễn giả có chuyên môn cao
-- Các diễn giả đến từ AWS và các tổ chức công nghệ lớn đã chia sẻ **best practices** trong thiết kế ứng dụng hiện đại.
-- Qua các case study thực tế, tôi hiểu rõ hơn cách áp dụng **Domain-Driven Design (DDD)** và **Event-Driven Architecture** vào các project lớn.
-
-#### Trải nghiệm kỹ thuật thực tế
-- Tham gia các phiên trình bày về **event storming** giúp tôi hình dung cách **mô hình hóa quy trình kinh doanh** thành các domain events.
-- Học cách **phân tách microservices** và xác định **bounded contexts** để quản lý sự phức tạp của hệ thống lớn.
-- Hiểu rõ trade-offs giữa **synchronous và asynchronous communication** cũng như các pattern tích hợp như **pub/sub, point-to-point, streaming**.
-
-#### Ứng dụng công cụ hiện đại
-- Trực tiếp tìm hiểu về **Amazon Q Developer**, công cụ AI hỗ trợ SDLC từ lập kế hoạch đến maintenance.
-- Học cách **tự động hóa code transformation** và pilot serverless với **AWS Lambda**, từ đó nâng cao năng suất phát triển.
-
-#### Kết nối và trao đổi
-- Workshop tạo cơ hội trao đổi trực tiếp với các chuyên gia, đồng nghiệp và team business, giúp **nâng cao ngôn ngữ chung (ubiquitous language)** giữa business và tech.
-- Qua các ví dụ thực tế, tôi nhận ra tầm quan trọng của **business-first approach**, luôn bắt đầu từ nhu cầu kinh doanh thay vì chỉ tập trung vào công nghệ.
-
-#### Bài học rút ra
-- Việc áp dụng DDD và event-driven patterns giúp giảm **coupling**, tăng **scalability** và **resilience** cho hệ thống.
-- Chiến lược hiện đại hóa cần **phased approach** và đo lường **ROI**, không nên vội vàng chuyển đổi toàn bộ hệ thống.
-- Các công cụ AI như Amazon Q Developer có thể **boost productivity** nếu được tích hợp vào workflow phát triển hiện tại.
-
-#### Một số hình ảnh khi tham gia sự kiện
-* Thêm các hình ảnh của các bạn tại đây
-> Tổng thể, sự kiện không chỉ cung cấp kiến thức kỹ thuật mà còn giúp tôi thay đổi cách tư duy về thiết kế ứng dụng, hiện đại hóa hệ thống và phối hợp hiệu quả hơn giữa các team.
+- [Tổng quan hội nghị](https://aws.amazon.com/events/cloud-day-hanoi/)
+- [Lịch chương trình](https://aws.amazon.com/events/cloud-day-hanoi/agenda/)
+- [Bài viết kỹ thuật của GoTymeX](https://www.linkedin.com/pulse/gotymexs-aiops-agent-diagnoses-incidents-35x-faster-aws-drkkc)
+- [Bài tổng kết hội nghị](https://builder.aws.com/content/3KMpKxUhRFeSlclpmwu5ZxBQBYL/aws-cloud-and-ai-day-hanoi-2026-building-for-the-next-phase-of-cloud-and-ai)
+- [Tài liệu Amazon EKS Pod Identity](https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html)

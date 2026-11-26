@@ -1,126 +1,51 @@
 ---
-title: "Event 1"
-date: 2024-01-01
+title: "AWS Cloud and AI Day Hanoi 2026"
+date: 2026-11-13
 weight: 1
 chapter: false
-pre: " <b> 4.1. </b> "
+pre: " <b>4.1.</b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** into your report, including this warning.
-{{% /notice %}}
+| Event detail | Information |
+|---|---|
+| Date | Tuesday, 29 September 2026 |
+| Main conference | JW Marriott Hotel Hanoi |
+| My role | Attendee (Ho Chi Minh City Watch Party) |
 
-# Summary Report: “GenAI-powered App-DB Modernization workshop”
+## Event overview
 
-### Event Objectives
+AWS Cloud and AI Day Hanoi 2026 gathered cloud engineers, enterprise customers, and community builders across more than 30 technical sessions, startup showcases, and expo booths. The full-day agenda opened at 07:30 with a 09:00 keynote featuring Amazon CTO Dr. Werner Vogels, Katalon's Mai Le, and Techcombank CEO Jens Lottner, followed by deep-dive tracks from 11:00 to 17:00. Joining from the Ho Chi Minh City watch party, I followed sessions covering internal developer platforms on Amazon EKS (such as VPBank's case study) and the practical realities of moving agentic AI from prototype to production.
 
-- Share best practices in modern application design
-- Introduce Domain-Driven Design (DDD) and event-driven architecture
-- Provide guidance on selecting the right compute services
-- Present AI tools to support the development lifecycle
+{{< event-photo file="cloud_day_1.jpg" alt="Group photo in the watch-party room with conference video on the screens" caption="Joining the Ho Chi Minh City watch party alongside fellow FCAJ attendees." >}}
 
-### Speakers
+## Key takeaways
 
-- **Jignesh Shah** – Director, Open Source Databases
-- **Erica Liu** – Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** – Assc. Specialist SA, Serverless Amazon Web Services
+### Tracing an outage from gateway to database
 
-### Key Highlights
+One of the clearest demonstrations was GoTymeX's login incident walkthrough. What initially surfaced as an HTTP 5xx spike at the API gateway turned out to be a downstream bottleneck: by correlating metrics, logs, traces, and recent deployments, the team pinpointed a query blocked on a metadata lock in an Aurora MySQL reader. Requests backed up across upstream services until timeouts cascaded.
 
-#### Identifying the drawbacks of legacy application architecture
+I found the human-in-the-loop boundary especially practical: AWS DevOps Agent operated with read-only permissions to gather evidence, while an engineer still had to approve any state-changing action such as terminating a query. Over six months of incident data, GoTymeX reported that median time from alert to first likely cause dropped from 34.5 minutes to 10 minutes—giving responders a concrete starting point much faster.
 
-- Long product release cycles → Lost revenue/missed opportunities  
-- Inefficient operations → Reduced productivity, higher costs  
-- Non-compliance with security regulations → Security breaches, loss of reputation  
+{{< event-photo file="cloud_day_2.jpg" alt="GoTyme incident investigation slide shown on the watch-party screens" caption="GoTymeX's incident walkthrough tracing gateway 5xx errors down to an Aurora MySQL metadata lock." >}}
 
-#### Transitioning to modern application architecture – Microservices
+### Confirming which IAM identity a workload actually assumes
 
-Migrating to a modular system — each function is an **independent service** communicating via **events**, built on three core pillars:
+From Kha Van's conference recap on Amazon EKS Pod Identity, a subtle operational lesson stood out: binding a Kubernetes service account to an IAM role does not guarantee the application uses that role if an environment variable or earlier credential provider in the AWS SDK chain takes precedence. When debugging access-denied errors, verifying the active caller identity from inside the running workload immediately separates a missing IAM policy from a misconfigured credential chain.
 
-- **Queue Management**: Handle asynchronous tasks  
-- **Caching Strategy**: Optimize performance  
-- **Message Handling**: Flexible inter-service communication  
+### Thinking beyond the AI demo
 
-#### Domain-Driven Design (DDD)
+Another recurring theme was what happens after a prototype works once. Productionizing AI agents requires clear ownership, explicit permission boundaries, and auditable action logs. Similarly, infrastructure choices—such as using AWS Direct Connect in Hanoi for private connectivity or Hanoi Local Zone to place compute closer to end users—must be driven by latency targets, data residency constraints, and what the team can reliably maintain.
 
-- **Four-step method**: Identify domain events → arrange timeline → identify actors → define bounded contexts  
-- **Bookstore case study**: Demonstrates real-world DDD application  
-- **Context mapping**: 7 patterns for integrating bounded contexts  
+## Applying this to Ownword
 
-#### Event-Driven Architecture
+As an AI student, it is easy to focus on model quality and overlook operational visibility. In Ownword, if a learner hits a sign-in failure or cannot save a word to WordBoard, structured logging should capture the failing step, timestamp, and component without ever leaking tokens or user text. That single habit makes it clear whether to inspect Cognito authentication, the API layer, or RDS storage first.
 
-- **3 integration patterns**: Publish/Subscribe, Point-to-point, Streaming  
-- **Benefits**: Loose coupling, scalability, resilience  
-- **Sync vs async comparison**: Understanding the trade-offs  
+{{< event-photo file="cloud_day_3.jpg" alt="Conference badge showing Le Phan Thanh Nghi and FPT University" caption="My attendance badge for AWS Cloud and AI Day Hanoi 2026." >}}
 
-#### Compute Evolution
+## References
 
-- **Shared Responsibility Model**: EC2 → ECS → Fargate → Lambda  
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value  
-- **Functions vs Containers**: Criteria for appropriate choice  
-
-#### Amazon Q Developer
-
-- **SDLC automation**: From planning to maintenance  
-- **Code transformation**: Java upgrade, .NET modernization  
-- **AWS Transform agents**: VMware, Mainframe, .NET migration  
-
-### Key Takeaways
-
-#### Design Mindset
-
-- **Business-first approach**: Always start from the business domain, not the technology  
-- **Ubiquitous language**: Importance of a shared vocabulary between business and tech teams  
-- **Bounded contexts**: Identifying and managing complexity in large systems  
-
-#### Technical Architecture
-
-- **Event storming technique**: Practical method for modeling business processes  
-- Use **event-driven communication** instead of synchronous calls  
-- **Integration patterns**: When to use sync, async, pub/sub, streaming  
-- **Compute spectrum**: Criteria for choosing between VM, containers, and serverless  
-
-#### Modernization Strategy
-
-- **Phased approach**: No rushing — follow a clear roadmap  
-- **7Rs framework**: Multiple modernization paths depending on the application  
-- **ROI measurement**: Cost reduction + business agility  
-
-### Applying to Work
-
-- **Apply DDD** to current projects: Event storming sessions with business teams  
-- **Refactor microservices**: Use bounded contexts to define service boundaries  
-- **Implement event-driven patterns**: Replace some sync calls with async messaging  
-- **Adopt serverless**: Pilot AWS Lambda for suitable use cases  
-- **Try Amazon Q Developer**: Integrate into the dev workflow to boost productivity  
-
-### Event Experience
-
-Attending the **“GenAI-powered App-DB Modernization”** workshop was extremely valuable, giving me a comprehensive view of modernizing applications and databases using advanced methods and tools. Key experiences included:
-
-#### Learning from highly skilled speakers
-- Experts from AWS and major tech organizations shared **best practices** in modern application design.  
-- Through real-world case studies, I gained a deeper understanding of applying **DDD** and **Event-Driven Architecture** to large projects.  
-
-#### Hands-on technical exposure
-- Participating in **event storming** sessions helped me visualize how to **model business processes** into domain events.  
-- Learned how to **split microservices** and define **bounded contexts** to manage large-system complexity.  
-- Understood trade-offs between **synchronous and asynchronous communication** and integration patterns like **pub/sub, point-to-point, streaming**.  
-
-#### Leveraging modern tools
-- Explored **Amazon Q Developer**, an AI tool for SDLC support from planning to maintenance.  
-- Learned to **automate code transformation** and pilot serverless with **AWS Lambda** to improve productivity.  
-
-#### Networking and discussions
-- The workshop offered opportunities to exchange ideas with experts, peers, and business teams, enhancing the **ubiquitous language** between business and tech.  
-- Real-world examples reinforced the importance of the **business-first approach** rather than focusing solely on technology.  
-
-#### Lessons learned
-- Applying DDD and event-driven patterns reduces **coupling** while improving **scalability** and **resilience**.  
-- Modernization requires a **phased approach** with **ROI measurement**; rushing the process can be risky.  
-- AI tools like Amazon Q Developer can significantly **boost productivity** when integrated into the current workflow.  
-
-#### Some event photos
-*Add your event photos here*  
-
-> Overall, the event not only provided technical knowledge but also helped me reshape my thinking about application design, system modernization, and cross-team collaboration.
+- [Conference overview](https://aws.amazon.com/events/cloud-day-hanoi/)
+- [Official agenda](https://aws.amazon.com/events/cloud-day-hanoi/agenda/)
+- [GoTymeX engineering write-up](https://www.linkedin.com/pulse/gotymexs-aiops-agent-diagnoses-incidents-35x-faster-aws-drkkc)
+- [Conference recap](https://builder.aws.com/content/3KMpKxUhRFeSlclpmwu5ZxBQBYL/aws-cloud-and-ai-day-hanoi-2026-building-for-the-next-phase-of-cloud-and-ai)
+- [Amazon EKS Pod Identity](https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html)

@@ -1,126 +1,61 @@
 ---
-title: "Event 2"
-date: 2024-01-01
-weight: 1
+title: "Buildrathon Kickoff: Code the Future with CMC Global"
+date: 2026-11-13
+weight: 2
 chapter: false
-pre: " <b> 4.2. </b> "
+pre: " <b>4.2.</b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** into your report, including this warning.
-{{% /notice %}}
+| Event detail | Information |
+|---|---|
+| Date | Saturday, 26 September 2026 |
+| Venue | Bitexco Financial Tower, 2 Hải Triều, Ho Chi Minh City |
+| My role | Attendee |
 
-# Summary Report: “GenAI-powered App-DB Modernization workshop”
+## Event program
 
-### Event Objectives
+The Buildrathon kickoff introduced the competition goals, evaluation criteria, and an overview of generative AI on AWS before moving into a career panel and a hands-on AI agent exercise.
 
-- Share best practices in modern application design
-- Introduce Domain-Driven Design (DDD) and event-driven architecture
-- Provide guidance on selecting the right compute services
-- Present AI tools to support the development lifecycle
+| Local time | Topic |
+|---|---|
+| 09:00–09:30 | Challenge briefing, judging criteria, and introduction to AWS & generative AI |
+| 09:30–09:45 | Networking and participant introductions |
+| 09:45–10:30 | Cloud and AI career talk with industry practitioners |
+| 10:30–10:45 | Q&A on AWS, generative AI, certifications, and the challenge |
+| 10:45–11:15 | Practical AI agent exercise: prompts, knowledge bases, and retrieval |
+| 11:15–11:20 | Closing remarks and learning resources |
 
-### Speakers
+{{< event-photo file="cmc.jpg" alt="Group photo next to CMC Global and First Cloud AI Journey signage" caption="Group photo at the Buildrathon kickoff at Bitexco Financial Tower." >}}
 
-- **Jignesh Shah** – Director, Open Source Databases
-- **Erica Liu** – Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** – Assc. Specialist SA, Serverless Amazon Web Services
+## Key takeaways
 
-### Key Highlights
+### Scope an agent task so it can be judged objectively
 
-#### Identifying the drawbacks of legacy application architecture
+Reviewing the judging criteria changed how I think about short technical demos. Rather than building an open-ended assistant, it is far more effective to scope a focused task—such as answering support questions from a curated document set—and demonstrate both a grounded answer with its supporting passage and how the agent behaves when a question falls outside the source material.
 
-- Long product release cycles → Lost revenue/missed opportunities  
-- Inefficient operations → Reduced productivity, higher costs  
-- Non-compliance with security regulations → Security breaches, loss of reputation  
+### Separate prompt instructions, retrieval, and tool permissions
 
-#### Transitioning to modern application architecture – Microservices
+The hands-on segment broke an agent workflow into three distinct responsibilities:
+- **Prompting** sets the role, constraints, and expected output format.
+- **Knowledge bases (RAG)** supply verifiable context retrieved from documents.
+- **Tools** let the agent execute actions when permitted.
 
-Migrating to a modular system — each function is an **independent service** communicating via **events**, built on three core pillars:
+Keeping these layers separate matters for safety: answering a policy question only requires read-only retrieval, whereas modifying a record requires explicit authorization checks before any tool runs.
 
-- **Queue Management**: Handle asynchronous tasks  
-- **Caching Strategy**: Optimize performance  
-- **Message Handling**: Flexible inter-service communication  
+### Test failure modes when evidence is weak or missing
 
-#### Domain-Driven Design (DDD)
+To evaluate an agent properly, I would test three cases in sequence: a straightforward question covered by the documents, an ambiguous request that requires clarification, and an out-of-scope question where the agent should decline to guess. If the agent has write tools, I would also verify that read-only prompts never trigger unintended state changes.
 
-- **Four-step method**: Identify domain events → arrange timeline → identify actors → define bounded contexts  
-- **Bookstore case study**: Demonstrates real-world DDD application  
-- **Context mapping**: 7 patterns for integrating bounded contexts  
+### Frame engineering decisions around user outcomes
 
-#### Event-Driven Architecture
+During the career talk and Q&A, speakers emphasized explaining technical work from the user's perspective. In an interview or project review, starting with the concrete user friction, walking through one deliberate design choice, and backing it up with a reproducible test communicates far more clearly than listing tools.
 
-- **3 integration patterns**: Publish/Subscribe, Point-to-point, Streaming  
-- **Benefits**: Loose coupling, scalability, resilience  
-- **Sync vs async comparison**: Understanding the trade-offs  
+## Applying this to Ownword
 
-#### Compute Evolution
+For an Ownword walkthrough, I would test the core happy path—searching a concept, saving a word, and reopening it in WordBoard—alongside edge cases like an empty search result or saving a duplicate entry. If we later add Q&A over curated study materials, I would benchmark when the model cites an actual passage versus when it hallucinates before deciding whether to introduce retrieval.
 
-- **Shared Responsibility Model**: EC2 → ECS → Fargate → Lambda  
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value  
-- **Functions vs Containers**: Criteria for appropriate choice  
+## References
 
-#### Amazon Q Developer
-
-- **SDLC automation**: From planning to maintenance  
-- **Code transformation**: Java upgrade, .NET modernization  
-- **AWS Transform agents**: VMware, Mainframe, .NET migration  
-
-### Key Takeaways
-
-#### Design Mindset
-
-- **Business-first approach**: Always start from the business domain, not the technology  
-- **Ubiquitous language**: Importance of a shared vocabulary between business and tech teams  
-- **Bounded contexts**: Identifying and managing complexity in large systems  
-
-#### Technical Architecture
-
-- **Event storming technique**: Practical method for modeling business processes  
-- Use **event-driven communication** instead of synchronous calls  
-- **Integration patterns**: When to use sync, async, pub/sub, streaming  
-- **Compute spectrum**: Criteria for choosing between VM, containers, and serverless  
-
-#### Modernization Strategy
-
-- **Phased approach**: No rushing — follow a clear roadmap  
-- **7Rs framework**: Multiple modernization paths depending on the application  
-- **ROI measurement**: Cost reduction + business agility  
-
-### Applying to Work
-
-- **Apply DDD** to current projects: Event storming sessions with business teams  
-- **Refactor microservices**: Use bounded contexts to define service boundaries  
-- **Implement event-driven patterns**: Replace some sync calls with async messaging  
-- **Adopt serverless**: Pilot AWS Lambda for suitable use cases  
-- **Try Amazon Q Developer**: Integrate into the dev workflow to boost productivity  
-
-### Event Experience
-
-Attending the **“GenAI-powered App-DB Modernization”** workshop was extremely valuable, giving me a comprehensive view of modernizing applications and databases using advanced methods and tools. Key experiences included:
-
-#### Learning from highly skilled speakers
-- Experts from AWS and major tech organizations shared **best practices** in modern application design.  
-- Through real-world case studies, I gained a deeper understanding of applying **DDD** and **Event-Driven Architecture** to large projects.  
-
-#### Hands-on technical exposure
-- Participating in **event storming** sessions helped me visualize how to **model business processes** into domain events.  
-- Learned how to **split microservices** and define **bounded contexts** to manage large-system complexity.  
-- Understood trade-offs between **synchronous and asynchronous communication** and integration patterns like **pub/sub, point-to-point, streaming**.  
-
-#### Leveraging modern tools
-- Explored **Amazon Q Developer**, an AI tool for SDLC support from planning to maintenance.  
-- Learned to **automate code transformation** and pilot serverless with **AWS Lambda** to improve productivity.  
-
-#### Networking and discussions
-- The workshop offered opportunities to exchange ideas with experts, peers, and business teams, enhancing the **ubiquitous language** between business and tech.  
-- Real-world examples reinforced the importance of the **business-first approach** rather than focusing solely on technology.  
-
-#### Lessons learned
-- Applying DDD and event-driven patterns reduces **coupling** while improving **scalability** and **resilience**.  
-- Modernization requires a **phased approach** with **ROI measurement**; rushing the process can be risky.  
-- AI tools like Amazon Q Developer can significantly **boost productivity** when integrated into the current workflow.  
-
-#### Some event photos
-*Add your event photos here*  
-
-> Overall, the event not only provided technical knowledge but also helped me reshape my thinking about application design, system modernization, and cross-team collaboration.
+- [Organizer's agenda](https://luma.com/8fe9vvps)
+- [Event date listing](https://allai.events/event/buildrathon-kickoff-code-the-future-with-cmc-global)
+- [How Amazon Bedrock Knowledge Bases works](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html)

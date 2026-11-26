@@ -1,44 +1,13 @@
 ---
 title: "Events Participated"
-date: 2024-01-01
+date: 2026-11-13
 weight: 4
 chapter: false
-pre: " <b> 4. </b> "
+pre: " <b>4.</b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** for your report, including this warning.
-{{% /notice %}}
+Throughout my First Cloud AI Journey internship, I attended three technical events that shaped how I think about building and operating AI-powered applications in the cloud. Each session offered practical lessons—from tracing production incidents and evaluating AI agents to designing resilient systems—that I directly brought back to our **Ownword** project.
 
-> In this section, you should list and describe in detail the events you have participated in during your internship or work experience.  
-> 
-> Each event should be presented in the format Event 1, Event 2, Event 3…, along with the following details:
-> * Event name
-> * Date and time
-> * Location (if applicable)
-> * Your role in the event (attendee, event support, speaker, etc.)
-> * A brief description of the event’s content and main activities
-> * Outcomes or value gained (lessons learned, new skills, contribution to the team/project)
-> * This listing helps demonstrate your actual participation as well as the soft skills and experience you have gained from each event.
-
-During my internship, I participated in two events. Each one was a memorable experience that provided new, interesting, and useful knowledge, along with gifts and wonderful moments.
-
-### [Event 1](4.1-Event1/)  
-&emsp;**Event Name:** GenAI-powered App-DB Modernization workshop  
-
-&emsp;**Date & Time:** 09:00, August 13, 2025  
-
-&emsp;**Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City  
-
-&emsp;**Role:** Attendee  
-
----
-
-### [Event 2](4.2-Event2/)  
-&emsp;**Event Name:** GenAI-powered App-DB Modernization workshop  
-
-&emsp;**Date & Time:** 09:00, August 13, 2025  
-
-&emsp;**Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City  
-
-&emsp;**Role:** Attendee  
+1. [AWS Cloud and AI Day Hanoi 2026](4.1-event1/) · 29 September 2026 — End-to-end incident tracing, workload identity verification, and operating AI agents beyond the demo stage.
+2. [Buildrathon Kickoff: Code the Future with CMC Global](4.2-event2/) · 26 September 2026 — Scoping evaluable AI agent tasks, separating retrieval from tool execution, and testing edge cases.
+3. [Fireside Chat with Dr. Werner Vogels](4.3-event3/) · 2 October 2026 — Access-pattern-driven data design, tail latency measurement, GameDay recovery drills, and developer ownership in the AI era.
