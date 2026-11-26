@@ -1,59 +1,35 @@
 ---
 title: "Worklog Tuần 8"
-date: 2024-01-01
+date: 2026-11-02
 weight: 1
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 8:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Nắm vững mô hình tính toán không máy chủ (Serverless), các tính năng cốt lõi của AWS Lambda và kiến trúc xử lý ảnh hướng sự kiện (event-driven) kết hợp Amazon S3.
+* Thực hành xây dựng hàm Lambda xử lý ảnh (Node.js 24.x), cấu hình S3 Event Trigger, phân quyền IAM Policy và cấu hình Bucket Policy cho đầu ra.
+* Làm quen với Amazon DynamoDB (chế độ On-demand, Partition key, Sort key, Local Secondary Index) và viết hàm Lambda (Python 3.14) thao tác dữ liệu.
+* Hiểu vai trò của Amazon API Gateway trong việc tiếp nhận, bảo mật, kích hoạt CORS, xử lý Binary Media Types (`multipart/form-data`) và kết nối tới cụm hàm Lambda backend.
+* Triển khai hoàn chỉnh ứng dụng Serverless Bookstore gồm Frontend Static Website trên Amazon S3, API Gateway, Lambda và DynamoDB, đồng thời kiểm thử toàn diện qua Postman và giao diện trình duyệt.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - **PHẦN 1: Serverless Bookstore – Bắt đầu với AWS Lambda Functions** <br> - Giới thiệu tổng quan về Serverless và AWS Lambda: <br>&emsp; + Tìm hiểu mô hình Serverless giúp tập trung vào mã nguồn mà không cần quản lý hệ điều hành, vá lỗi bảo mật hay cấp phát phần cứng <br>&emsp; + Nắm các tính năng của AWS Lambda: tự động mở rộng quy mô, trả phí theo thời gian chạy thực tế, thời lượng thực thi tối đa 15 phút, bộ nhớ cấp phát từ 128MB đến 10GB và tích hợp trực tiếp với các dịch vụ AWS khác <br> - Xử lý và tối ưu hóa hình ảnh trên AWS: <br>&emsp; + Tìm hiểu kiến trúc hướng sự kiện (event-driven) để tự động nén và thay đổi kích thước ảnh khi tải lên Amazon S3, lưu ảnh kết quả vào bucket riêng biệt và dọn dẹp ảnh gốc <br> - Tạo hàm Lambda xử lý ảnh (`resize-image`): <br>&emsp; + Khởi tạo hàm `resize-image` chạy môi trường Node.js 24.x, tải mã nguồn xử lý ảnh (`function.zip`) lên hàm <br>&emsp; + Thiết lập biến môi trường: `WIDTH` (`200px`), `HEIGHT` (`280px`) và `DES_BUCKET` (`book-image-resize-stores-by-myself`) | 02/11/2026 | 02/11/2026 | <https://000078.awsfcaj.com/> <br> <https://000078.awsfcaj.com/2-resize-image-function/> <br> <https://000078.awsfcaj.com/2-resize-image-function/2-1-create-lambda-function/> <br> <https://000078.awsfcaj.com/2-resize-image-function/2-1-create-lambda-function/_index.vi.files/function.zip> |
+| 3 | - Khởi tạo Amazon S3 Buckets và gắn Trigger: <br>&emsp; + Tạo 2 S3 bucket: `book-image-stores-by-myself` (lưu ảnh gốc) và `book-image-resize-stores-by-myself` (lưu ảnh đã resize), tắt Block Public Access <br>&emsp; + Cấu hình S3 Event Trigger trên hàm Lambda với sự kiện `All object create events` từ bucket gốc <br> - Tạo quyền IAM Policy cho hàm Lambda: <br>&emsp; + Gắn Inline Policy `LambdaResizeImageS3Policy` vào Execution Role của hàm Lambda, cấp quyền `GetObject`/`DeleteObject` trên bucket ảnh gốc và `PutObject` sang bucket chứa ảnh resize <br> - Kiểm thử quy trình xử lý ảnh tự động: <br>&emsp; + Tải ảnh mẫu lên bucket nguồn, xác nhận Lambda tự động nén ảnh sang bucket đích và xóa ảnh gốc <br>&emsp; + Khắc phục lỗi `Access Denied` bằng Bucket Policy cấp quyền đọc công khai (`s3:GetObject`) cho bucket đích và xác thực ảnh qua Object URL <br> - Tạo bảng dữ liệu Amazon DynamoDB & hàm Lambda ghi dữ liệu: <br>&emsp; + Tạo bảng NoSQL `Books` trên DynamoDB với Partition key `id` ở chế độ On-demand <br>&emsp; + Tạo hàm Lambda `book_create` (Python 3.14) thực thi `put_item` vào bảng DynamoDB, cấp quyền `AmazonDynamoDBFullAccess` và chạy sự kiện test mẫu | 03/11/2026 | 03/11/2026 | <https://000078.awsfcaj.com/3-write-data-to-dynaomodb/> |
+| 4 | - **PHẦN 2: Serverless – Xây dựng Frontend kết nối API Gateway** <br> - Giới thiệu Amazon API Gateway và DynamoDB: <br>&emsp; + Tìm hiểu vai trò của API Gateway làm cổng giao tiếp an toàn (front door) tiếp nhận, bảo mật và điều hướng yêu cầu RESTful/WebSocket API từ ứng dụng người dùng đến backend, hỗ trợ quản lý lưu lượng, kiểm soát truy cập và kích hoạt CORS <br> - Triển khai giao diện Front-end trên Amazon S3: <br>&emsp; + Tạo S3 bucket (ví dụ: `fcj-book-shop-tranvix`), bật Static website hosting và cấu hình Bucket Policy cho phép đọc công khai (`s3:GetObject`) <br>&emsp; + Tạo thêm 2 bucket chứa ảnh (`book-image-stores-tranvix` và `book-image-resize-stores-tranvix`) <br>&emsp; + Tải mã nguồn frontend từ GitHub, cài đặt dependencies (`npm install --force`), đóng gói (`npm run build`) và tải thư mục `build` lên S3 bucket <br> - Tạo bảng DynamoDB và nạp dữ liệu mẫu: <br>&emsp; + Tạo bảng `Books` với Partition key `id` (String), Sort key `rv_id` (Number), kèm Local Secondary Index (LSI) `name-index` (Sort key `name`) ở chế độ On-demand <br>&emsp; + Tải tệp `dynamoDB.json` và nạp dữ liệu mẫu bằng lệnh `aws dynamodb batch-write-item` | 04/11/2026 | 04/11/2026 | <https://github.com/tranvix0910/FCAJ_Workshop-Serverless.git> <br> <https://000079.awsfcaj.com/3-deploy-lambda-function/3-1-create-dynamodb-table/> <br> <https://000079.awsfcaj.com/3-deploy-lambda-function/3-1-create-dynamodb-table/_index.files/dynamoDB.json> |
+| 5 | - Triển khai cụm hàm Lambda cho Backend: <br>&emsp; + Triển khai 3 hàm Lambda phụ trách nghiệp vụ backend: ghi thông tin sách (`book_create`), quét danh sách sản phẩm hiển thị lên giao diện (`books_list`) và xóa sách khỏi cơ sở dữ liệu (`book_delete`) <br> - Cấu hình các phương thức API trên API Gateway: <br>&emsp; + Tạo tài nguyên `/books` với phương thức `GET` (kết nối `books_list`) và `POST` (kết nối `book_create`) theo cơ chế Lambda proxy integration <br>&emsp; + Tạo tài nguyên con `/{id}` với phương thức `DELETE` (kết nối `book_delete`) <br> - Thiết lập Binary Media Types và kích hoạt CORS: <br>&emsp; + Thêm cấu hình hỗ trợ dữ liệu nhị phân `multipart/form-data` trong mục Binary Media Types của API Gateway <br>&emsp; + Kích hoạt CORS cho `/books` (`GET`, `POST`) và `/{id}` (`DELETE`), triển khai API lên stage `staging` để lấy Invoke URL | 05/11/2026 | 05/11/2026 | <https://000079.awsfcaj.com/3-deploy-lambda-function/> |
+| 6 | - Kiểm thử các API bằng Postman: <br>&emsp; + Gửi request HTTP đến Invoke URL để kiểm tra: `GET /books` lấy danh sách sách, `POST /books` thêm sách mới (`id = 5`), tải ảnh mẫu `aws.jpg` lên S3 và gọi `DELETE /books/5` để xác nhận xóa bản ghi cùng tệp ảnh liên quan <br> - Kiểm thử toàn diện qua giao diện Frontend: <br>&emsp; + Cập nhật giá trị `APP_API_URL` trong `config.js` thành Invoke URL của API Gateway, đặt `isAdmin = true` trong `App.js`, build lại dự án và đồng bộ lên S3 <br>&emsp; + Truy cập URL Static Website Hosting trên trình duyệt để kiểm tra: hiển thị danh sách sách, thêm mới sách kèm tải ảnh bìa, chỉnh sửa và xóa sách | 06/11/2026 | 06/11/2026 | <https://000079.awsfcaj.com/5-test-api-by-postman/> <br> <https://000079.awsfcaj.com/5-test-api-by-postman/_index.files/aws.jpg> |
 
 ### Kết quả đạt được tuần 8:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Hiểu rõ kiến trúc Serverless và cách vận hành AWS Lambda (tự động co giãn, trả phí theo thời gian thực thi, giới hạn 15 phút, bộ nhớ 128MB–10GB).
+* Xây dựng thành công luồng xử lý ảnh hướng sự kiện trên AWS: khi tải ảnh lên S3 nguồn (`book-image-stores-by-myself`), sự kiện `All object create events` kích hoạt hàm Lambda `resize-image` (Node.js 24.x) tự động nén ảnh theo kích thước `200px x 280px` sang bucket đích (`book-image-resize-stores-by-myself`) và xóa ảnh gốc.
+* Cấu hình chuẩn xác IAM Inline Policy (`LambdaResizeImageS3Policy`) cho Execution Role của Lambda và Bucket Policy (`s3:GetObject`) để khắc phục lỗi `Access Denied` khi truy cập ảnh qua Object URL.
+* Thiết kế bảng Amazon DynamoDB `Books` ở chế độ On-demand (hỗ trợ Partition key, Sort key `rv_id` và LSI `name-index`), nạp dữ liệu mẫu qua `aws dynamodb batch-write-item` và triển khai hàm Lambda Python 3.14 (`book_create`) ghi dữ liệu vào bảng.
+* Triển khai hoàn chỉnh hệ thống Frontend Static Website Hosting trên S3 (`npm install --force`, `npm run build`) kết nối với bộ 3 hàm Lambda backend (`book_create`, `books_list`, `book_delete`) thông qua Amazon API Gateway.
+* Cấu hình thành công Lambda proxy integration cho `/books` (`GET`, `POST`) và `/{id}` (`DELETE`), hỗ trợ Binary Media Types (`multipart/form-data`), bật CORS và triển khai lên stage `staging`.
+* Kiểm thử thành công toàn bộ vòng đời CRUD qua Postman và trực tiếp trên giao diện trình duyệt sau khi cập nhật `APP_API_URL` và `isAdmin = true` (xem danh sách, thêm sách kèm upload ảnh bìa, chỉnh sửa và xóa sách kèm dọn dẹp ảnh trên S3).
