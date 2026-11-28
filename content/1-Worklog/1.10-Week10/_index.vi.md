@@ -1,59 +1,31 @@
 ---
 title: "Worklog Tuần 10"
-date: 2024-01-01
+date: 2026-11-16
 weight: 2
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 10:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Triển khai tên miền tùy chỉnh và chứng chỉ SSL/TLS cho ứng dụng Serverless bằng Amazon Route 53, AWS Certificate Manager (ACM) tại us-east-1 và Amazon CloudFront.
+* Tự động hóa khai báo hạ tầng ACM, CloudFront và bản ghi Route 53 bằng AWS SAM.
+* Xây dựng luồng xử lý đơn hàng bất đồng bộ cho ứng dụng Serverless Bookstore sử dụng Amazon SQS, Amazon SNS, Amazon DynamoDB và AWS Lambda.
+* Kiểm thử toàn trình quy trình đặt hàng, thông báo email, xử lý đơn hàng và dọn dẹp tài nguyên AWS sau khi hoàn thành.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - **Phần 1: Thiết lập SSL cho ứng dụng Serverless – Chuẩn bị & Route 53** <br>&emsp; + Triển khai lại backend bằng AWS SAM (sam validate, sam build, sam deploy --guided tại ap-southeast-1) với Cognito Client ID và Client Secret <br>&emsp; + Cài đặt, build React front-end (FCAJ_Workshop-Serverless) và tải thư mục build/ lên S3 bucket hosting <br>&emsp; + Đăng ký tên miền hoặc tạo Public Hosted Zone trên Route 53, cập nhật 4 bản ghi NS về nhà đăng ký tên miền | 16/11/2026 | 16/11/2026 | <https://000082.awsfcaj.com/> <br> <https://000082.awsfcaj.com/1-preparation/> |
+| 3 | - **Phần 1 (tiếp): Chứng chỉ SSL ACM, CloudFront Distribution & Dọn dẹp** <br>&emsp; + Yêu cầu Public Certificate (RSA 2048) trên ACM tại us-east-1 cho tên miền gốc và wildcard, xác thực DNS tự động qua Route 53 <br>&emsp; + Tạo CloudFront Distribution trỏ về S3 Website Endpoint, gắn Alternate domain names (CNAMEs) và chứng chỉ ACM, cấu hình Route 53 Alias (A, AAAA) <br>&emsp; + Kiểm tra truy cập HTTPS qua tên miền tùy chỉnh và dọn dẹp CloudFront, ACM, Route 53, S3 bucket | 17/11/2026 | 17/11/2026 | <https://000082.awsfcaj.com/> <br> <https://000082.awsfcaj.com/5-cleanup/> |
+| 4 | - **Phần 2: Xử lý đơn hàng với SQS và SNS – Chuẩn bị & Hàng đợi** <br>&emsp; + Triển khai fcaj-book-shop.zip tại us-east-1, lấy Managed-CachingOptimized Policy ID và Hosted Zone ID để mở cấu hình FCAJCertificate, FCAJCloudFrontDistribution, FCAJRoute53RecordSet trong SAM template <br>&emsp; + Cấu hình isAdmin, APP_API_URL, DEFAULT_REGION trong React, build và đồng bộ lên S3 <br>&emsp; + Tạo SQS Standard Queue checkout-queue (kiểm thử gửi/nhận/xóa tin nhắn) và SNS Topic order-notice kèm Email Subscription | 18/11/2026 | 18/11/2026 | <https://000083.awsfcaj.com/1-preparation/> <br> <https://000083.awsfcaj.com/2-create-sqs-and-sns/> |
+| 5 | - **Phần 2 (tiếp): DynamoDB OrdersTable & Cụm Lambda xử lý đơn hàng** <br>&emsp; + Khai báo bảng DynamoDB OrdersTable (Partition key id, Sort key book_id, PAY_PER_REQUEST) trong template.yaml <br>&emsp; + Xây dựng 4 hàm Lambda và API Gateway kèm CORS (OPTIONS): checkout_order.py (POST /order đẩy SQS và gửi SNS), order_management.py (GET /order tổng hợp đơn Unprocessed từ SQS và Processed từ DynamoDB) <br>&emsp; + Triển khai handle_order.py (POST /order/handle ghi OrdersTable và xóa message SQS) và delete_order.py (DELETE /order hủy đơn trên SQS) theo quy trình deployment tránh xung đột CloudFormation | 19/11/2026 | 19/11/2026 | <https://000083.awsfcaj.com/3-create-api-lambda-function/> |
+| 6 | - **Phần 2 (tiếp): Kiểm thử vận hành hệ thống & Dọn dẹp tài nguyên** <br>&emsp; + Truy cập website qua HTTPS, tạo sách mẫu (Java, Let's Go), thêm vào giỏ hàng và thực hiện Checkout <br>&emsp; + Xác nhận tin nhắn đơn hàng trong SQS Console, email thông báo từ SNS và trạng thái Unprocessed tại trang Orders <br>&emsp; + Kiểm thử Handle (lưu vào DynamoDB OrdersTable, chuyển Processed), Delete (xóa đơn chưa xử lý khỏi SQS) và xóa toàn bộ tài nguyên CloudFormation, SQS, SNS, DynamoDB, S3 | 20/11/2026 | 20/11/2026 | <https://000083.awsfcaj.com/> <br> <https://000083.awsfcaj.com/5-cleanup/> |
 
 ### Kết quả đạt được tuần 10:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* **Bảo mật HTTPS với ACM & CloudFront**: Cấu hình thành công chứng chỉ SSL tại us-east-1, phân phối website tĩnh S3 qua CloudFront với tên miền tùy chỉnh trên Route 53 và tự động hóa toàn bộ qua AWS SAM.
+* **Kiến trúc xử lý đơn hàng bất đồng bộ**: Kết hợp hiệu quả Amazon SQS (lưu trữ đơn chờ xử lý) và Amazon SNS (gửi email thông báo tức thời) vào luồng Checkout của ứng dụng Serverless Bookstore.
+* **Hoàn thiện API quản lý đơn hàng**: Triển khai trọn bộ 4 hàm Lambda (checkout_order, order_management, handle_order, delete_order) cùng bảng DynamoDB OrdersTable và cấu hình CORS trên API Gateway.
+* **Kiểm thử & Dọn dẹp tài nguyên**: Xác thực thành công toàn bộ vòng đời đơn hàng trên giao diện HTTPS thực tế và dọn dẹp sạch tài nguyên sau khi hoàn tất workshop.

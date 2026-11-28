@@ -1,59 +1,29 @@
 ---
 title: "Worklog Tuần 11"
-date: 2024-01-01
+date: 2026-11-23
 weight: 2
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 11:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Xây dựng quy trình CI/CD tự động hóa triển khai cả Backend (AWS SAM) và Front-end (React trên S3) bằng AWS CodePipeline, CodeBuild và GitLab.
+* Giám sát, gỡ lỗi ứng dụng Serverless bằng Amazon CloudWatch Logs, Custom Metrics và thiết lập cảnh báo tự động qua CloudWatch Alarm kết hợp SNS.
+* Triển khai truy vết phân tán (Distributed Tracing) với AWS X-Ray SDK để đo lường và phân tích độ trễ từng dịch vụ hạ nguồn.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - **Phần 1: CI/CD với AWS CodePipeline – Chuẩn bị & Backend Pipeline** <br>&emsp; + Tải mã nguồn SAM (fcj-book-store-sam-ws7.zip) và clone front-end (FCJ-Serverless-Workshop); tạo GitLab repo fcaj-book-store và đẩy mã nguồn backend lên nhánh main <br>&emsp; + Tạo 2 IAM role (FCAJCodePipelineDeployStageRole, FCAJCodeBuildRole) với quyền AdministratorAccess <br>&emsp; + Thiết lập FCAJBookStorePipeline trên CodePipeline: Source từ GitLab (FCAJBookStoreGitlabConnection), Build bằng CodeBuild (FCAJBookStoreBuildProject, buildspec.yml), Deploy qua CloudFormation (packaged.yaml) và lấy API Gateway Invoke URL | 23/11/2026 | 23/11/2026 | <https://000084.awsfcaj.com/1-preparation/> <br> <https://000084.awsfcaj.com/2-build-sam-pipeline/> |
+| 3 | - **Phần 1 (tiếp): Front-end Pipeline, Kiểm thử & Dọn dẹp** <br>&emsp; + Tạo GitLab repo fcaj-book-store-frontend, cập nhật APP_API_URL trong src/config.js, thêm buildspec.yml (Node.js, yarn install, yarn build) và đẩy lên nhánh master <br>&emsp; + Tạo FCAJBookStoreFEPipeline kết nối GitLab, build bằng CodeBuild và deploy thư mục build/ lên S3 Hosting Bucket (Extract file before deploy) <br>&emsp; + Cập nhật Cognito Client ID/Secret vào template.yaml kích hoạt lại pipeline SAM; kiểm thử đăng ký, xác thực email, đăng nhập và CRUD sách (PythonCoding.jpeg) rồi dọn dẹp tài nguyên | 24/11/2026 | 24/11/2026 | <https://000084.awsfcaj.com/3-build-frontend-pipeline/> <br> <https://000084.awsfcaj.com/5-cleanup/> |
+| 4 | - **Phần 2: Giám sát với CloudWatch & X-Ray – Chuẩn bị & CloudWatch Logs** <br>&emsp; + Triển khai backend fcaj-book-shop-000085.zip bằng sam build và sam deploy --guided tại us-east-1; nạp dữ liệu mẫu dynamoDB.json qua aws dynamodb batch-write-item <br>&emsp; + Gọi GET API trên Postman ghi nhận log thành công, sau đó cố tình sửa tên bảng từ Books thành Book trong books_list gây lỗi 500 Internal server error <br>&emsp; + Kiểm tra CloudWatch Logs (/aws/lambda/books_list) để phân tích ngoại lệ AccessDeniedException | 25/11/2026 | 25/11/2026 | <https://000085.awsfcaj.com/1-preparation/> <br> <https://000085.awsfcaj.com/2-cloudwatch-monitor/> |
+| 5 | - **Phần 2 (tiếp): Custom Metric & CloudWatch Alarm** <br>&emsp; + Bổ sung boto3.client('cloudwatch') vào khối except của books_list để đẩy custom metric FailedConnectToDynamoDB (namespace BooksList_Lambda) qua put_metric_data <br>&emsp; + Cấp quyền cloudwatch:PutMetricData cho IAM execution role của Lambda và trực quan hóa chỉ số trên đồ thị CloudWatch Metrics <br>&emsp; + Tạo CloudWatch Alarm theo dõi FailedConnectToDynamoDB (ngưỡng >= 2) gửi thông báo qua SNS Topic fcj_cloudwatch_alarm_topic tới email; gửi 2 request lỗi từ Postman để kiểm chứng trạng thái In alarm | 26/11/2026 | 26/11/2026 | <https://000085.awsfcaj.com/2-cloudwatch-monitor/> |
+| 6 | - **Phần 2 (tiếp): Truy vết phân tán với AWS X-Ray & Dọn dẹp** <br>&emsp; + Bật Active Tracing cho hàm book_delete trên AWS Console và kiểm thử xóa sách qua Postman để quan sát trace cơ bản <br>&emsp; + Cài đặt aws_xray_sdk trong requirements.txt và tích hợp patch_all() vào book_delete.py để đo lường các cuộc gọi SDK hạ nguồn <br>&emsp; + Deploy lại SAM, gọi DELETE trên Postman để phân tích độ trễ từng phân đoạn (Initialization, DynamoDB, S3, Overhead) và dọn dẹp CloudFormation stack, Alarm, SNS, Log Groups | 27/11/2026 | 27/11/2026 | <https://000085.awsfcaj.com/> |
 
 ### Kết quả đạt được tuần 11:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* **Tự động hóa CI/CD hoàn chỉnh**: Vận hành thành công 2 pipeline độc lập (FCAJBookStorePipeline cho Backend SAM và FCAJBookStoreFEPipeline cho React S3 Hosting) tự động build và deploy khi có commit mới trên GitLab.
+* **Nâng cao khả năng quan sát hệ thống (Observability)**: Sử dụng thành thạo CloudWatch Logs để truy vết lỗi Lambda, tạo Custom Metric theo dõi lỗi kết nối DynamoDB và thiết lập cảnh báo tự động qua SNS Email.
+* **Phân tích hiệu năng với AWS X-Ray**: Áp dụng aws_xray_sdk (patch_all) để bóc tách và đánh giá thời gian xử lý chi tiết giữa Lambda, DynamoDB và S3.
