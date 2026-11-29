@@ -1,31 +1,30 @@
 ---
 title: "Blog 1"
-date: 2024-01-01
+date: 2026-11-18
 weight: 1
 chapter: false
 pre: " <b> 3.1. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-# SESSION POLICIES TRONG AMAZON EKS POD IDENTITY
+# AMPLIFY, COGNITO, LAMBDA, S3: CHÚNG KẾT NỐI VỚI NHAU RA SAO?
 
-Amazon EKS Pod Identity vừa bổ sung tính năng session policies, cho phép bạn thu hẹp quyền IAM một cách linh hoạt và chính xác cho từng pod mà không cần tạo thêm nhiều IAM roles riêng biệt. Đây là bước tiến quan trọng giúp áp dụng nguyên tắc least privilege hiệu quả hơn trong môi trường Kubernetes quy mô lớn.
+Khi bắt đầu học AWS, việc hiểu rõ đường đi của dữ liệu giữa các dịch vụ trong một ứng dụng thực tế là bước nền tảng rất quan trọng. Bài viết này minh họa qua một bài lab gần gũi: giáo viên tải lên một tệp văn bản ngắn, hệ thống sử dụng AI để tạo câu hỏi rồi trả kết quả về giao diện—qua đó làm rõ cách AWS Amplify, Amazon Cognito, Amazon API Gateway, AWS Lambda, Amazon S3, Amazon DynamoDB và Amazon Bedrock liên kết với nhau.
 
 Các điểm chính cần nắm:
 
-* Session policy là một IAM policy inline được chỉ định khi tạo hoặc cập nhật Pod Identity association.
-* Quyền hiệu quả = intersection (giao) giữa permissions của IAM role và session policy → session policy chỉ có thể thu hẹp, không thể mở rộng quyền.
-* Giúp tránh tình trạng over-permissioning khi reuse chung một IAM role cho nhiều workloads có nhu cầu khác nhau.
-* Hỗ trợ cả same-account và cross-account (qua IAM role chaining).
-* Giảm đáng kể số lượng IAM roles cần quản lý, tránh chạm giới hạn quota IAM trong cluster lớn.
-* Cấu hình dễ dàng qua AWS Management Console, AWS CLI hoặc AWS SDK khi tạo association giữa Kubernetes ServiceAccount và IAM role.
+* **AWS Amplify (Phân phối giao diện):** Khi người dùng mở website trên trình duyệt, Amplify Hosting phục vụ các tệp giao diện như trang đăng nhập, nút tải tệp và khu vực hiển thị kết quả.
+* **Amazon Cognito User Pool (Xác thực người dùng):** Đảm nhiệm quá trình đăng nhập, xác thực danh tính và cấp token để trình duyệt có thể gửi yêu cầu an toàn tới hệ thống backend.
+* **Amazon API Gateway (Định tuyến & Kiểm tra quyền):** Tiếp nhận yêu cầu từ trình duyệt, xác thực token với Cognito và chuyển tiếp yêu cầu qua cơ chế Proxy Integration tới tầng xử lý phía sau.
+* **AWS Lambda & Amazon Bedrock (Xử lý logic & AI):** AWS Lambda chạy mã xử lý nghiệp vụ và kết nối với Amazon Bedrock (cùng Amazon Bedrock AgentCore Runtime) để phân tích nội dung tệp và tạo câu hỏi bằng AI.
+* **Amazon S3 & Amazon DynamoDB (Lưu trữ tệp & Trạng thái):** Amazon S3 đóng vai trò lưu trữ tệp tài liệu, trong khi Amazon DynamoDB lưu trạng thái thực thi (agent execution state) và dữ liệu cấu trúc trước khi trả kết quả hiển thị lại cho người dùng.
 
-Tính năng này đặc biệt hữu ích khi bạn có nhiều ứng dụng chạy trên cùng một IAM role nhưng cần giới hạn quyền khác nhau (ví dụ: một pod chỉ đọc S3 bucket cụ thể, pod khác chỉ gọi một số API nhất định).
+Nắm vững luồng kết nối xuyên suốt này giúp người học AWS dễ dàng thiết kế, kiểm thử và khắc phục sự cố cho các ứng dụng web AI serverless thay vì chỉ học rời rạc từng dịch vụ đơn lẻ.
 
-...Hình ảnh...
+![Blog 1 - Amplify, Cognito, Lambda, S3](/images/3-BlogsPosted/blog1.jpg)
 
-...Link...
+**Link bài đăng:** [AWS Study Group VN - Facebook Post](https://www.facebook.com/share/p/1Cdgwg4tB9/)
 
-...Hướng dẫn...
+**Hướng dẫn / Tài liệu tham khảo:**
+* [AWS Amplify Documentation](https://docs.aws.amazon.com/amplify/)
+* [Amazon Cognito Developer Guide](https://docs.aws.amazon.com/cognito/)
+* [Amazon Bedrock Documentation](https://docs.aws.amazon.com/bedrock/)

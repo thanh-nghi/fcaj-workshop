@@ -1,31 +1,36 @@
 ---
 title: "Blog 3"
-date: 2024-01-01
-weight: 1
+date: 2026-11-29
+weight: 3
 chapter: false
 pre: " <b> 3.3. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-# SESSION POLICIES TRONG AMAZON EKS POD IDENTITY
+# TÌM HIỂU AMAZON BEDROCK TRUSTED ACCESS API: KHI DOANH NGHIỆP VỪA MUỐN DÙNG AI MẠNH NHẤT, VỪA MUỐN TỰ GIỮ DỮ LIỆU
 
-Amazon EKS Pod Identity vừa bổ sung tính năng session policies, cho phép bạn thu hẹp quyền IAM một cách linh hoạt và chính xác cho từng pod mà không cần tạo thêm nhiều IAM roles riêng biệt. Đây là bước tiến quan trọng giúp áp dụng nguyên tắc least privilege hiệu quả hơn trong môi trường Kubernetes quy mô lớn.
+Tóm tắt bài viết mới trên **AWS Machine Learning Blog** về **Amazon Bedrock Trusted Access API** (kết hợp cùng Anthropic), bài viết này phân tích cách AWS giải quyết một bài toán thực tế rất lớn: làm sao để doanh nghiệp vừa tiếp cận được các mô hình AI thế hệ mới mạnh nhất, vừa giữ toàn quyền kiểm soát dữ liệu và tuân thủ bảo mật ngay trong tài khoản AWS của mình.
 
 Các điểm chính cần nắm:
 
-* Session policy là một IAM policy inline được chỉ định khi tạo hoặc cập nhật Pod Identity association.
-* Quyền hiệu quả = intersection (giao) giữa permissions của IAM role và session policy → session policy chỉ có thể thu hẹp, không thể mở rộng quyền.
-* Giúp tránh tình trạng over-permissioning khi reuse chung một IAM role cho nhiều workloads có nhu cầu khác nhau.
-* Hỗ trợ cả same-account và cross-account (qua IAM role chaining).
-* Giảm đáng kể số lượng IAM roles cần quản lý, tránh chạm giới hạn quota IAM trong cluster lớn.
-* Cấu hình dễ dàng qua AWS Management Console, AWS CLI hoặc AWS SDK khi tạo association giữa Kubernetes ServiceAccount và IAM role.
+* **Bối cảnh vấn đề:** Các model thế hệ mới (**Frontier models**) như **Claude Fable, Claude Mythos** hay **Claude Opus 5.5 / Sonnet 5.5** (thông qua chương trình CVP) đòi hỏi các cơ chế giám sát an toàn (safety monitoring) chặt chẽ, nhưng doanh nghiệp vẫn cần tự nắm quyền sở hữu dữ liệu, khóa mã hóa và khả năng kiểm toán.
+* **Mặt phẳng điều khiển tập trung:** Amazon Bedrock Trusted Access API cung cấp giao diện thống nhất để khám phá, kiểm tra điều kiện (`eligible`, `requestable`, `blocked`) và đăng ký các chương trình bảo vệ của nhà cung cấp model, đồng thời quản trị tập trung bằng **AWS IAM** và **SCPs**.
+* **Hai tùy chọn đầu tiên cùng Anthropic (EFS & EDC):**
+  * **Enterprise Frontier Safeguards (EFS):** Dữ liệu được mã hóa bằng **AWS KMS key** do doanh nghiệp tự quản lý và lưu trực tiếp trong **Amazon S3 bucket** thuộc tài khoản AWS của khách hàng; prompt và completion không bị Anthropic hay Bedrock lưu giữ.
+  * **Enterprise Data Controls (EDC):** Sử dụng hạ tầng lưu trữ và khóa do AWS quản lý giúp triển khai đơn giản hơn mà vẫn đảm bảo nhà cung cấp model không lưu trữ dữ liệu.
+* **Luồng kiến trúc hoạt động (6 bước):**
+  1. Ứng dụng gửi yêu cầu suy luận (**Model request**) tới Amazon Bedrock inference.
+  2. Bedrock chuyển dữ liệu qua **Retention and key services** (`bedrock.amazonaws.com`).
+  3. Dữ liệu được mã hóa bằng **AWS KMS key** nằm trong tài khoản AWS của khách hàng.
+  4. Dữ liệu sau mã hóa được ghi trực tiếp vào **Amazon S3 bucket** của khách hàng.
+  5. Hệ thống **Automated safety monitoring** (vận hành tự động trên tài khoản của AWS) đọc dữ liệu để phát hiện rủi ro an toàn mà không có sự can thiệp xem thủ công từ nhân sự bên ngoài.
+  6. Khi phát sinh cảnh báo, hệ thống tạo **Case for review** để chính đội ngũ bảo mật của doanh nghiệp xem xét và phản hồi; đồng thời **AWS CloudTrail** ghi nhận đầy đủ mọi lần truy cập KMS key và S3 bucket.
 
-Tính năng này đặc biệt hữu ích khi bạn có nhiều ứng dụng chạy trên cùng một IAM role nhưng cần giới hạn quyền khác nhau (ví dụ: một pod chỉ đọc S3 bucket cụ thể, pod khác chỉ gọi một số API nhất định).
+Kiến trúc này giúp dung hòa giữa nhu cầu ứng dụng AI tiên tiến nhất và yêu cầu bảo mật nghiêm ngặt của doanh nghiệp, mang lại sự minh bạch hoàn toàn thông qua KMS, S3 và CloudTrail.
 
-...Hình ảnh...
+![Blog 3 - Amazon Bedrock Trusted Access API](/images/3-BlogsPosted/blog3.jpg)
 
-...Link...
+**Link bài đăng:** [AWS Study Group VN - Facebook Post](https://www.facebook.com/share/p/19Rm9k8a7p/)
 
-...Hướng dẫn...
+**Hướng dẫn / Tài liệu tham khảo:**
+* [AWS Machine Learning Blog](https://aws.amazon.com/blogs/machine-learning/)
+* [Amazon Bedrock Security and Compliance](https://docs.aws.amazon.com/bedrock/latest/userguide/security.html)

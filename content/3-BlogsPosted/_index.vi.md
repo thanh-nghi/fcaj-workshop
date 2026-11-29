@@ -1,22 +1,18 @@
 ---
 title: "Các bài blogs đã đăng"
-date: 2024-01-01
+date: 2026-11-29
 weight: 3
 chapter: false
 pre: " <b> 3. </b> "
 ---
 
-{{% notice warning %}}  
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+Tại đây liệt kê và tóm tắt các bài blog kỹ thuật mình đã đăng trên cộng đồng [AWS Study Group VN](https://www.facebook.com/groups/awsstudygroupfcj) trong quá trình thực tập First Cloud AI Journey.
 
-Tại đây sẽ là phần liệt kê, giới thiệu các blogs mà các bạn đã đăng trên [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj). Ví dụ:
+### [Blog 1 - AMPLIFY, COGNITO, LAMBDA, S3: CHÚNG KẾT NỐI VỚI NHAU RA SAO?](3.1-Blog1/)
+Bài viết giải thích luồng đi của dữ liệu trong một ứng dụng web AI serverless trên AWS: từ việc phân phối giao diện bằng AWS Amplify và xác thực người dùng với Amazon Cognito, đến định tuyến yêu cầu qua Amazon API Gateway và AWS Lambda, gọi Amazon Bedrock để tạo nội dung bằng AI, cũng như lưu trữ tệp và trạng thái trên Amazon S3 và Amazon DynamoDB.
 
-###  [Blog 1 - SESSION POLICIES TRONG AMAZON EKS POD IDENTITY](3.1-Blog1/)
-Blog này giới thiệu Amazon EKS Pod Identity vừa bổ sung tính năng session policies, cho phép bạn thu hẹp quyền IAM một cách linh hoạt và chính xác cho từng pod mà không cần tạo thêm nhiều IAM roles riêng biệt. Đây là bước tiến quan trọng giúp áp dụng nguyên tắc least privilege hiệu quả hơn trong môi trường Kubernetes quy mô lớn.
+### [Blog 2 - TERRAFORM LÀ GÌ? TẠI SAO AWS LẠI SỬ DỤNG TERRAFORM ĐỂ TRIỂN KHAI S3 FILES?](3.2-Blog2/)
+Bài viết tổng hợp kiến thức từ AWS Storage Blog về triển khai Amazon S3 Files bằng Terraform, giải thích khái niệm Infrastructure as Code (IaC) và lý do nên tự động hóa kiến trúc multi-AZ mount targets, tích hợp compute (EC2, ECS Fargate, Lambda), mã hóa AWS KMS, phân quyền IAM và giám sát CloudWatch bằng Terraform thay vì thao tác thủ công trên Console.
 
-###  [Blog 2 - ...](3.2-Blog2/)
-Blog này giới thiệu Amazon EKS Pod Identity vừa bổ sung tính năng session policies, cho phép bạn thu hẹp quyền IAM một cách linh hoạt và chính xác cho từng pod mà không cần tạo thêm nhiều IAM roles riêng biệt. Đây là bước tiến quan trọng giúp áp dụng nguyên tắc least privilege hiệu quả hơn trong môi trường Kubernetes quy mô lớn.
-
-###  [Blog 3 - ...](3.3-Blog3/)
-Blog này giới thiệu Amazon EKS Pod Identity vừa bổ sung tính năng session policies, cho phép bạn thu hẹp quyền IAM một cách linh hoạt và chính xác cho từng pod mà không cần tạo thêm nhiều IAM roles riêng biệt. Đây là bước tiến quan trọng giúp áp dụng nguyên tắc least privilege hiệu quả hơn trong môi trường Kubernetes quy mô lớn.
+### [Blog 3 - TÌM HIỂU AMAZON BEDROCK TRUSTED ACCESS API: KHI DOANH NGHIỆP VỪA MUỐN DÙNG AI MẠNH NHẤT, VỪA MUỐN TỰ GIỮ DỮ LIỆU](3.3-Blog3/)
+Bài viết tóm tắt thông tin từ AWS Machine Learning Blog về Amazon Bedrock Trusted Access API (kết hợp cùng Anthropic), phân tích cách doanh nghiệp có thể sử dụng các frontier models mới nhất như Claude Fable, Claude Mythos hay Claude Opus 5.5 / Sonnet 5.5 mà vẫn giữ toàn quyền kiểm soát dữ liệu thông qua AWS KMS key, Amazon S3 bucket và nhật ký AWS CloudTrail trong chính tài khoản của mình.

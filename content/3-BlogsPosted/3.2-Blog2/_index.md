@@ -1,31 +1,29 @@
 ---
 title: "Blog 2"
-date: 2024-01-01
-weight: 1
+date: 2026-11-17
+weight: 2
 chapter: false
 pre: " <b> 3.2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# SESSION POLICIES IN AMAZON EKS POD IDENTITY
+# WHAT IS TERRAFORM? WHY DOES AWS USE TERRAFORM TO DEPLOY S3 FILES?
 
-Amazon EKS Pod Identity has recently added the session policies feature, allowing you to narrow IAM permissions flexibly and precisely for each pod without needing to create many separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+Inspired by an AWS Storage Blog article on deploying **Amazon S3 Files with Terraform**, this blog answers two common questions for cloud learners: what Terraform actually is, and why engineers rely on Infrastructure as Code (IaC) instead of clicking through the AWS Management Console manually when provisioning complex storage architectures.
 
 Key points to know:
 
-* A session policy is an inline IAM policy specified when creating or updating a Pod Identity association.
-* Effective permissions = intersection between the IAM role permissions and the session policy → the session policy can only narrow permissions, not expand them.
-* Helps avoid over-permissioning when reusing a single IAM role for multiple workloads with different needs.
-* Supports both same-account and cross-account (via IAM role chaining).
-* Significantly reduces the number of IAM roles that need to be managed, helping avoid hitting IAM quota limits in large clusters.
-* Easily configured through the AWS Management Console, AWS CLI, or AWS SDK when creating an association between a Kubernetes ServiceAccount and an IAM role.
+* **What is Terraform?** An open-source Infrastructure as Code (IaC) tool created by HashiCorp that lets you define, provision, and manage cloud resources using declarative configuration files—making infrastructure version-controlled, repeatable, and reviewable.
+* **Why use Terraform for Amazon S3 Files?** Provisioning S3 Files in production involves many interdependent components (VPC networking, multi-AZ mount targets, access points, KMS keys, IAM policies, and monitoring). Automating them with Terraform eliminates manual configuration drift across dev, staging, and production environments.
+* **Multi-AZ Network & High Availability:** The reference architecture deploys S3 Files Mount Targets (NFS v4.1+ over TCP port 2049) across private subnets in multiple Availability Zones (AZ A and AZ B).
+* **Flexible Compute Integration:** Supports mounting the S3 file system directly from **Amazon EC2** (root mount) as well as from **Amazon ECS (Fargate)** and **AWS Lambda** via **S3 Files Access Points** scoped to specific directories (e.g., `/app-data`) with fixed POSIX UID/GID identities.
+* **Built-in Security & Observability:** Integrates end-to-end encryption with **AWS KMS**, least-privilege access control via **AWS IAM Policies**, bidirectional synchronization with a General Purpose **Amazon S3 Bucket**, and health/connectivity monitoring through **Amazon CloudWatch**.
 
-This feature is especially useful when you have many applications running on the same IAM role but need different permission restrictions (for example: one pod only reads a specific S3 bucket, another pod only calls certain APIs).
+Using Terraform to codify the entire Amazon S3 Files stack ensures consistent security baselines, faster environment rollouts, and safer infrastructure changes over time.
 
-...Image...
+![Blog 2 - Terraform and Amazon S3 Files](/images/3-BlogsPosted/blog2.jpg)
 
-...Link...
+**Link:** [AWS Study Group VN - Facebook Post](https://www.facebook.com/share/p/1DXd6NJGTb/)
 
-...Guide...
+**Guide / Reference:**
+* [AWS Storage Blog](https://aws.amazon.com/blogs/storage/)
+* [HashiCorp Terraform Documentation](https://developer.hashicorp.com/terraform/docs)
