@@ -6,24 +6,25 @@ chapter: false
 pre: " <b>7.</b> "
 ---
 
-## The learning environment
+## High pressure, fast growth
 
-If a friend asked whether they should join First Cloud AI Journey, my answer would be an immediate yes. What stood out most to me was the open, encouraging atmosphere: while building **Ownword** with my team, I never felt hesitant to ask questions, and being surrounded by peers who were equally curious made every debugging session feel collaborative rather than stressful.
+Looking back on my three months in First Cloud AI Journey, the first thing that comes to mind is how intense the pace was—and how quickly it forced me to grow. There was real pressure to keep up with weekly milestones, learn AWS concepts alongside building **Ownword**, and deliver working updates on schedule. At times it felt demanding, yet that exact pressure pushed me out of my comfort zone and helped me absorb far more in three months than I could have through self-study alone.
 
-## Guidance from mentors and admins
+## A demo that taught me how real users break things
 
-Whenever our team hit a wall, the mentors and program admins were generous with their time. They never rushed past a question—even when I needed a concept explained from a different angle—which gave me the confidence to dig deeper. Their feedback on Ownword was especially valuable because it was always concrete and actionable, pointing us directly to what needed refinement next.
+One experience I will not forget was a demo session where we stepped through Ownword as real end-users rather than developers. Once we stopped following the "happy path," bugs started surfacing in multiple places at once—from UI flow hiccups to request bottlenecks and quota issues. It was stressful seeing so many things break during a demo, but hunting down each issue and figuring out how to fix them under time pressure gave me a much sharper sense of what "production-ready" actually means.
 
-## Growing through Ownword
+## Thank you to my teammates and mentors
 
-Working through real AWS problems alongside my teammates was where everything clicked for me. One moment I still remember clearly was tracking down missing IAM permissions together: stepping through each policy and service interaction turned abstract cloud diagrams into something tangible.
+I am genuinely grateful to my teammates for sticking together through tight deadlines, tough debugging sessions, and constant iterations on Ownword. I also want to sincerely thank the mentors who took the time to review our project and give detailed, candid feedback. Their comments never felt generic; they pointed straight to weak spots in our user flow and technical choices so we could improve after every checkpoint.
 
-My proudest milestone was seeing Ownword go live for the public for the first time. After months of iterating on features, fixing edge cases, and wiring up the infrastructure, opening the deployed app and watching it work end-to-end was deeply rewarding.
+## Looking ahead
 
-## Connection to my career goals
+As an Artificial Intelligence student at FPT University, working on Ownword's frontend and AI prompts showed me that building an AI product is not just about crafting a clever prompt or picking a strong model. It is also about how the interface handles latency, quota limits, and unexpected user inputs on top of real cloud infrastructure. This internship gave me a much clearer picture of the skills I need to keep developing on my way to becoming an AI engineer.
 
-Studying Artificial Intelligence at FPT University, my goal is to become an AI engineer. Modern AI products do not live in notebooks—they run on cloud infrastructure, behind authentication, APIs, and monitoring. Building and deploying Ownword on AWS bridged that gap for me, showing firsthand what it takes to turn an AI-powered idea into a reliable service for real users.
+## Suggestions for future cohorts
 
-## A small suggestion
+If I could suggest two additions that would make First Cloud AI Journey even stronger for upcoming interns:
 
-A few hands-on lab guides had steps or UI references that were slightly out of date compared to the current AWS Console. While working around those discrepancies taught our team how to troubleshoot independently, periodically auditing and refreshing the lab instructions would make the onboarding experience smoother for future cohorts.
+- **Guidance on team connection and collaboration:** Early on, getting a newly formed team to sync smoothly takes effort. Having a short kickoff guide or a few structured check-in practices on how teams can divide roles, communicate blockers, and stay aligned would help new cohorts gel much faster.
+- **More in-depth AI topics:** Alongside the strong AWS infrastructure foundation, adding more deep-dive sessions focused specifically on applied AI—such as prompt evaluation, managing token/quota efficiency, AI security, and integrating LLM workflows cleanly into web apps—would be hugely valuable for students aiming to build AI-powered products.

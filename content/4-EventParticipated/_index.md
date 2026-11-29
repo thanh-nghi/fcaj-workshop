@@ -6,8 +6,8 @@ chapter: false
 pre: " <b>4.</b> "
 ---
 
-Throughout my First Cloud AI Journey internship, I attended three technical events that shaped how I think about building and operating AI-powered applications in the cloud. Each session offered practical lessons—from tracing production incidents and evaluating AI agents to designing resilient systems—that I directly brought back to our **Ownword** project.
+During my First Cloud AI Journey internship, I attended three technical events that gave me fresh perspectives beyond day-to-day coding. Hearing directly from enterprise teams, IT leaders, and Amazon CTO Dr. Werner Vogels helped me connect my work on **Ownword**'s frontend and AI prompts to real-world engineering challenges—from AI security and timezone-spanning agents to communication and user-centered design.
 
-1. [AWS Cloud and AI Day Hanoi 2026](4.1-event1/) · 29 September 2026 — End-to-end incident tracing, workload identity verification, and operating AI agents beyond the demo stage.
-2. [Buildrathon Kickoff: Code the Future with CMC Global](4.2-event2/) · 26 September 2026 — Scoping evaluable AI agent tasks, separating retrieval from tool execution, and testing edge cases.
-3. [Fireside Chat with Dr. Werner Vogels](4.3-event3/) · 2 October 2026 — Access-pattern-driven data design, tail latency measurement, GameDay recovery drills, and developer ownership in the AI era.
+1. [AWS Cloud and AI Day Hanoi 2026](4.1-event1/) · 29 September 2026 — How enterprises approach AI security and leverage the AWS platform in real deployments.
+2. [Buildrathon Kickoff: Code the Future with CMC Global](4.2-event2/) · 26 September 2026 — Using an AI chatbot/agent to bridge timezone gaps between Business and IT teams without 24/7 manual staffing.
+3. [Fireside Chat with Dr. Werner Vogels](4.3-event3/) · 2 October 2026 — Learning broadly across roles, communication as the most underrated engineering skill, AI in modern work, and user stories as the root of everything.

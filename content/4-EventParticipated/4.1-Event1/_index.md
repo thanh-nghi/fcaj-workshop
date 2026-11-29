@@ -14,31 +14,25 @@ pre: " <b>4.1.</b> "
 
 ## Event overview
 
-AWS Cloud and AI Day Hanoi 2026 gathered cloud engineers, enterprise customers, and community builders across more than 30 technical sessions, startup showcases, and expo booths. The full-day agenda opened at 07:30 with a 09:00 keynote featuring Amazon CTO Dr. Werner Vogels, Katalon's Mai Le, and Techcombank CEO Jens Lottner, followed by deep-dive tracks from 11:00 to 17:00. Joining from the Ho Chi Minh City watch party, I followed sessions covering internal developer platforms on Amazon EKS (such as VPBank's case study) and the practical realities of moving agentic AI from prototype to production.
+AWS Cloud and AI Day Hanoi 2026 brought together enterprise leaders, cloud architects, and developers across more than 30 technical sessions, starting with the morning keynote by Amazon CTO Dr. Werner Vogels alongside enterprise speakers from Katalon and Techcombank. Following the event from the Ho Chi Minh City watch party, I was especially drawn to the sessions where enterprise teams shared how they actually adopt AI in production rather than keeping it at the experiment stage.
 
 {{< event-photo file="cloud_day_1.jpg" alt="Group photo in the watch-party room with conference video on the screens" caption="Joining the Ho Chi Minh City watch party alongside fellow FCAJ attendees." >}}
 
-## Key takeaways
+## What stood out to me
 
-### Tracing an outage from gateway to database
+### Security comes first when enterprises adopt AI
 
-One of the clearest demonstrations was GoTymeX's login incident walkthrough. What initially surfaced as an HTTP 5xx spike at the API gateway turned out to be a downstream bottleneck: by correlating metrics, logs, traces, and recent deployments, the team pinpointed a query blocked on a metadata lock in an Aurora MySQL reader. Requests backed up across upstream services until timeouts cascaded.
+What impressed me most throughout the enterprise sessions was how seriously organizations treat **AI security**. As a student, it is easy to focus purely on making a model give smarter answers and forget what happens to the data flowing in and out. Enterprise speakers emphasized that bringing AI into real business workflows requires strict boundaries: protecting sensitive customer and internal data, controlling what permissions an AI system or agent is allowed to hold, and keeping clear human oversight before any automated action changes production state.
 
-I found the human-in-the-loop boundary especially practical: AWS DevOps Agent operated with read-only permissions to gather evidence, while an engineer still had to approve any state-changing action such as terminating a query. Over six months of incident data, GoTymeX reported that median time from alert to first likely cause dropped from 34.5 minutes to 10 minutes—giving responders a concrete starting point much faster.
+{{< event-photo file="cloud_day_2.jpg" alt="Incident investigation and AI agent workflow slide shown on the watch-party screens" caption="An enterprise session illustrating how AI agents operate within controlled permission boundaries." >}}
 
-{{< event-photo file="cloud_day_2.jpg" alt="GoTyme incident investigation slide shown on the watch-party screens" caption="GoTymeX's incident walkthrough tracing gateway 5xx errors down to an Aurora MySQL metadata lock." >}}
+### Leveraging AWS as an integrated platform
 
-### Confirming which IAM identity a workload actually assumes
+Another big takeaway was seeing how enterprise teams in Vietnam leverage the **AWS platform** as a cohesive ecosystem rather than isolated services. From building internal developer platforms to integrating AI capabilities with existing security, identity, and monitoring layers, their stories showed why companies choose cloud platforms that let teams move fast without sacrificing governance or reliability.
 
-From Kha Van's conference recap on Amazon EKS Pod Identity, a subtle operational lesson stood out: binding a Kubernetes service account to an IAM role does not guarantee the application uses that role if an environment variable or earlier credential provider in the AWS SDK chain takes precedence. When debugging access-denied errors, verifying the active caller identity from inside the running workload immediately separates a missing IAM policy from a misconfigured credential chain.
+## How this connects to Ownword
 
-### Thinking beyond the AI demo
-
-Another recurring theme was what happens after a prototype works once. Productionizing AI agents requires clear ownership, explicit permission boundaries, and auditable action logs. Similarly, infrastructure choices—such as using AWS Direct Connect in Hanoi for private connectivity or Hanoi Local Zone to place compute closer to end users—must be driven by latency targets, data residency constraints, and what the team can reliably maintain.
-
-## Applying this to Ownword
-
-As an AI student, it is easy to focus on model quality and overlook operational visibility. In Ownword, if a learner hits a sign-in failure or cannot save a word to WordBoard, structured logging should capture the failing step, timestamp, and component without ever leaking tokens or user text. That single habit makes it clear whether to inspect Cognito authentication, the API layer, or RDS storage first.
+Working on Ownword's frontend and AI prompts, these enterprise lessons made me look at our own application with a much more security-conscious mindset. Even for a student project, I need to make sure API keys and prompt logic stay safely on the server side, user inputs are handled cleanly without leaking private data, and request/quota controls protect the app from misuse or unexpected cost spikes.
 
 {{< event-photo file="cloud_day_3.jpg" alt="Conference badge showing Le Phan Thanh Nghi and FPT University" caption="My attendance badge for AWS Cloud and AI Day Hanoi 2026." >}}
 
@@ -46,6 +40,3 @@ As an AI student, it is easy to focus on model quality and overlook operational 
 
 - [Conference overview](https://aws.amazon.com/events/cloud-day-hanoi/)
 - [Official agenda](https://aws.amazon.com/events/cloud-day-hanoi/agenda/)
-- [GoTymeX engineering write-up](https://www.linkedin.com/pulse/gotymexs-aiops-agent-diagnoses-incidents-35x-faster-aws-drkkc)
-- [Conference recap](https://builder.aws.com/content/3KMpKxUhRFeSlclpmwu5ZxBQBYL/aws-cloud-and-ai-day-hanoi-2026-building-for-the-next-phase-of-cloud-and-ai)
-- [Amazon EKS Pod Identity](https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html)

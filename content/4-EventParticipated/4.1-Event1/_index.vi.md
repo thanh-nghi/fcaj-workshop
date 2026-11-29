@@ -14,31 +14,25 @@ pre: " <b>4.1.</b> "
 
 ## Tổng quan sự kiện
 
-AWS Cloud and AI Day Hanoi 2026 quy tụ hơn 30 phiên chia sẻ chuyên môn cùng khu vực triển lãm và giới thiệu startup. Chương trình tại Hà Nội mở cửa từ 07:30, bắt đầu phiên keynote lúc 09:00 với sự góp mặt của Tiến sĩ Werner Vogels (CTO Amazon), chị Mai Le (Katalon) và ông Jens Lottner (CEO Techcombank), trước khi bước vào các phiên kỹ thuật từ 11:00 đến 17:00. Theo dõi từ điểm cầu TP. Hồ Chí Minh, mình ấn tượng với các bài chia sẻ thực tế về nền tảng phát triển nội bộ trên Amazon EKS của VPBank và hành trình đưa agentic AI từ bản demo ra môi trường vận hành thật.
+AWS Cloud and AI Day Hanoi 2026 quy tụ hơn 30 phiên chia sẻ chuyên môn với sự tham gia của Tiến sĩ Werner Vogels (CTO Amazon) cùng đại diện nhiều doanh nghiệp lớn như Katalon, Techcombank và VPBank. Theo dõi chương trình từ điểm cầu TP. Hồ Chí Minh, mình đặc biệt bị thu hút bởi các phần chia sẻ thực tế từ chính các nhóm doanh nghiệp về hành trình đưa AI vào vận hành thật.
 
 {{< event-photo file="cloud_day_1.jpg" alt="Ảnh nhóm tại điểm cầu với màn hình đang chiếu chương trình hội nghị" caption="Tham dự điểm cầu TP. Hồ Chí Minh cùng các bạn trong chương trình." >}}
 
-## Những điểm rút ra đáng chú ý
+## Điều khiến mình ấn tượng nhất
 
-### Lần theo dấu vết sự cố từ gateway xuống cơ sở dữ liệu
+### Bài toán bảo mật khi doanh nghiệp sử dụng AI
 
-Phần trình bày về sự cố đăng nhập của GoTymeX cho mình một góc nhìn rất thực tế về gỡ lỗi hệ thống phân tán. Triệu chứng ban đầu chỉ là lỗi HTTP 5xx tăng vọt ở tầng gateway, nhưng khi đối chiếu đồng thời metric, log, trace và các thay đổi gần nhất, đội ngũ phát hiện nguyên nhân gốc nằm ở một truy vấn bị treo do khóa metadata trên Aurora MySQL reader—làm nghẽn dây chuyền các dịch vụ phía trước.
+Điểm làm mình ấn tượng mạnh nhất là cách các nhóm doanh nghiệp đặt **vấn đề bảo mật (security)** lên hàng đầu khi triển khai AI. Khi còn là sinh viên, mình thường chỉ để ý xem mô hình trả lời có thông minh không mà ít nghĩ đến rủi ro dữ liệu đi vào và đi ra. Qua chia sẻ của các doanh nghiệp, mình thấy rõ khi đưa AI vào quy trình thật, họ phải kiểm soát chặt dữ liệu nhạy cảm, giới hạn rõ quyền hạn của AI/agent và luôn giữ lớp phê duyệt của con người trước khi hệ thống tác động vào dữ liệu vận hành.
 
-Điểm mình đánh giá cao là ranh giới an toàn khi dùng AI hỗ trợ vận hành: AWS DevOps Agent chỉ được cấp quyền đọc để tổng hợp manh mối, còn quyết định can thiệp như dừng truy vấn vẫn do kỹ sư phê duyệt. Sau sáu tháng áp dụng, thời gian trung vị từ lúc phát cảnh báo đến khi khoanh vùng được nguyên nhân khả dĩ đầu tiên của GoTymeX giảm từ 34,5 phút xuống còn 10 phút.
+{{< event-photo file="cloud_day_2.jpg" alt="Slide chia sẻ về cách vận hành AI agent trong giới hạn quyền kiểm soát tại điểm cầu" caption="Một phiên chia sẻ từ doanh nghiệp cho thấy cách giới hạn quyền và giám sát khi ứng dụng AI vào vận hành." >}}
 
-{{< event-photo file="cloud_day_2.jpg" alt="Slide chẩn đoán sự cố của GoTyme trên màn hình tại điểm cầu" caption="Phần trình diễn của GoTymeX truy vết lỗi từ tầng gateway xuống tận khóa dữ liệu trên Aurora MySQL." >}}
+### Cách doanh nghiệp tận dụng hệ sinh thái AWS
 
-### Xác minh đúng định danh mà workload đang sử dụng
+Bên cạnh bảo mật, mình cũng rất ấn tượng với cách các doanh nghiệp tận dụng **nền tảng AWS** như một hệ sinh thái đồng bộ thay vì những dịch vụ rời rạc. Từ việc xây dựng nền tảng phát triển nội bộ cho đến kết hợp AI với các lớp định danh, giám sát và kiểm soát truy cập sẵn có trên AWS, họ vừa rút ngắn được tốc độ triển khai vừa giữ được sự an toàn và ổn định cho hệ thống.
 
-Từ bài tổng kết của anh Kha Van về Amazon EKS Pod Identity, mình rút ra một lưu ý quan trọng khi xử lý lỗi phân quyền: việc gắn IAM role vào Kubernetes service account chưa chắc đồng nghĩa ứng dụng đang dùng đúng role đó, nếu trong biến môi trường hoặc chuỗi tìm thông tin xác thực của AWS SDK tồn tại một nguồn khác ưu tiên cao hơn. Kiểm tra caller identity trực tiếp từ bên trong workload giúp phân biệt ngay lỗi thiếu quyền với lỗi nhận nhầm role.
+## Liên hệ với dự án Ownword
 
-### Thiết kế cho chặng đường vận hành sau bản demo
-
-Một thông điệp xuyên suốt hội nghị là bản demo chạy được mới chỉ là điểm khởi đầu. Để đưa AI agent vào thực tế, nhóm phát triển cần xác định rõ ai chịu trách nhiệm vận hành, giới hạn quyền của agent tới đâu và nhật ký hành động được lưu ở đâu. Tương tự, các lựa chọn hạ tầng như AWS Direct Connect tại Hà Nội hay Hanoi Local Zone cũng cần xuất phát từ yêu cầu độ trễ thực tế, quy định lưu trữ dữ liệu và năng lực vận hành của đội ngũ.
-
-## Liên hệ với Ownword
-
-Là sinh viên ngành AI, mình thường dễ tập trung vào độ chính xác của mô hình mà xem nhẹ phần theo dõi vận hành. Với Ownword, nếu người học gặp lỗi khi đăng nhập hay lưu từ vào WordBoard, hệ thống log cần ghi nhận rõ bước xảy ra lỗi, thời điểm và thành phần trả về lỗi nhưng tuyệt đối không lưu thông tin xác thực hay nội dung cá nhân. Nhờ vậy, nhóm có thể xác định nhanh vấn đề nằm ở Cognito, tầng API hay cơ sở dữ liệu RDS.
+Là người phụ trách Frontend và AI prompt trong Ownword, những chia sẻ này giúp mình nhìn lại ứng dụng của nhóm cẩn trọng hơn dưới góc độ bảo mật. Ngay cả ở quy mô dự án thực tập, mình cũng cần chú ý không để lộ khóa API hay logic prompt ở phía trình duyệt, xử lý dữ liệu đầu vào của người học an toàn và kết hợp giới hạn request/quota hợp lý để tránh bị lạm dụng hoặc phát sinh chi phí bất thường.
 
 {{< event-photo file="cloud_day_3.jpg" alt="Thẻ tham dự ghi tên Lê Phan Thanh Nghi và FPT University" caption="Thẻ tham dự của mình tại AWS Cloud and AI Day Hanoi 2026." >}}
 
@@ -46,6 +40,3 @@ Là sinh viên ngành AI, mình thường dễ tập trung vào độ chính xá
 
 - [Tổng quan hội nghị](https://aws.amazon.com/events/cloud-day-hanoi/)
 - [Lịch chương trình](https://aws.amazon.com/events/cloud-day-hanoi/agenda/)
-- [Bài viết kỹ thuật của GoTymeX](https://www.linkedin.com/pulse/gotymexs-aiops-agent-diagnoses-incidents-35x-faster-aws-drkkc)
-- [Bài tổng kết hội nghị](https://builder.aws.com/content/3KMpKxUhRFeSlclpmwu5ZxBQBYL/aws-cloud-and-ai-day-hanoi-2026-building-for-the-next-phase-of-cloud-and-ai)
-- [Tài liệu Amazon EKS Pod Identity](https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html)

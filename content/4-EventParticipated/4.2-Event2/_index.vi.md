@@ -14,7 +14,7 @@ pre: " <b>4.2.</b> "
 
 ## Nội dung chương trình
 
-Buổi khởi động Buildrathon mở đầu bằng phần giới thiệu mục tiêu cuộc thi, tiêu chí chấm điểm và tổng quan về AI tạo sinh trên AWS, tiếp nối bằng tọa đàm định hướng nghề nghiệp và bài thực hành nhanh về xây dựng AI agent.
+Buổi khởi động Buildrathon mở đầu bằng phần giới thiệu mục tiêu cuộc thi, tiêu chí chấm điểm và tổng quan về AI tạo sinh trên AWS, tiếp nối bằng phiên chia sẻ kinh nghiệm từ các anh chị trong ngành và bài thực hành nhanh về AI agent.
 
 | Giờ địa phương | Nội dung |
 |---|---|
@@ -27,35 +27,25 @@ Buổi khởi động Buildrathon mở đầu bằng phần giới thiệu mục
 
 {{< event-photo file="cmc.jpg" alt="Ảnh nhóm cạnh bảng tên CMC Global và First Cloud AI Journey" caption="Ảnh kỷ niệm tại buổi khởi động Buildrathon ở Bitexco Financial Tower." >}}
 
-## Những điểm rút ra đáng chú ý
+## Điều mình tâm đắc nhất
 
-### Chọn bài toán đủ gọn để kiểm chứng và chấm điểm rõ ràng
+### Chatbot/AI agent giải quyết bài toán lệch múi giờ giữa Business và IT
 
-Khi nghe về tiêu chí đánh giá, mình nhận ra trong một buổi demo ngắn, một agent làm tốt một nhiệm vụ cụ thể luôn thuyết phục hơn một trợ lý đa năng nhưng khó kiểm chứng. Chẳng hạn, với bài toán hỏi đáp từ bộ tài liệu cố định, chỉ cần trình bày một câu hỏi có đáp án kèm đoạn trích dẫn, sau đó thử một câu hỏi ngoài phạm vi tài liệu để cho thấy cách agent xử lý khi không có đủ dữ liệu.
+Phần mình tâm đắc nhất trong cả buổi là câu chuyện của anh leader đội IT về một chatbot mà team anh tự xây dựng. Bài toán đặt ra rất thực tế: các đội Business và đội IT làm việc ở nhiều vị trí địa lý khác nhau nên bị lệch múi giờ. Khi phía Business phát sinh yêu cầu hoặc câu hỏi ngoài giờ làm việc của đội IT, công việc rất dễ bị chậm lại hoặc buộc kỹ sư phải túc trực hỗ trợ ngoài giờ.
 
-### Tách bạch vai trò của prompt, truy xuất và công cụ
+### Giao cho Agent xử lý những việc không cần người trực 24/24
 
-Phần thực hành giúp mình hệ thống hóa lại ba thành phần cốt lõi trong một agent:
-- **Prompt** định nghĩa nhiệm vụ, giọng điệu và cấu trúc đầu ra.
-- **Kho tri thức (RAG)** cung cấp ngữ cảnh kiểm chứng được từ tài liệu.
-- **Công cụ (Tools)** cho phép agent thực hiện hành động khi được cấp quyền.
+Điểm mình thấy rất hay ở giải pháp này là cách đội anh phân ranh giới rõ ràng cho AI agent: thay vì cố gắng làm một con bot "biết tuốt", họ dùng agent để tự động xử lý những đầu việc lặp lại, rõ quy trình mà không nhất thiết phải có người trực 24/24. Những yêu cầu thường gặp được giải đáp và xử lý ngay lập tức bất kể lệch múi giờ, còn các vấn đề phức tạp mới chuyển lại cho đội IT. Câu chuyện thực tế đó giúp mình nhìn thấy giá trị ứng dụng rõ ràng của AI agent trong doanh nghiệp.
 
-Việc tách rõ ba lớp này rất quan trọng về mặt an toàn: câu hỏi tra cứu chính sách chỉ cần truy xuất tài liệu, còn thao tác thay đổi dữ liệu bắt buộc phải đi qua bước kiểm tra quyền hạn trước khi thực thi.
+### Thiết kế prompt bám sát nhu cầu vận hành thật
 
-### Chủ động kiểm thử các tình huống thiếu căn cứ
+Khi bước vào phần thực hành prompt và kho tri thức ngay sau đó, mình càng thấm hơn rằng một AI agent chỉ thực sự hữu ích khi prompt và dữ liệu đầu vào được thiết kế xoay quanh đúng vướng mắc hằng ngày của người dùng cuối.
 
-Khi đánh giá một AI agent, mình sẽ kiểm tra theo ba mức: một câu hỏi rõ ràng có sẵn trong tài liệu, một câu hỏi mơ hồ cần hỏi lại, và một câu hỏi ngoài phạm vi để xem agent có tự bịa câu trả lời hay không. Nếu agent có quyền ghi dữ liệu, cần kiểm tra thêm để đảm bảo các yêu cầu chỉ đọc không vô tình làm thay đổi bản ghi.
+## Liên hệ với dự án Ownword
 
-### Trình bày quyết định kỹ thuật từ bài toán người dùng
-
-Phần tọa đàm nghề nghiệp cho mình một cách kể chuyện mạch lạc khi demo hoặc phỏng vấn: bắt đầu từ vướng mắc thực tế của người dùng, giải thích vì sao chọn hướng thiết kế đó, rồi chứng minh bằng kết quả hoặc kịch bản kiểm thử mà người nghe có thể tự kiểm tra lại.
-
-## Liên hệ với Ownword
-
-Khi demo Ownword, mình sẽ đi từ luồng chính—tra cứu theo ý, lưu từ và mở lại trên WordBoard—đến các tình huống biên như tra từ không ra kết quả hoặc lưu trùng cùng một từ. Nếu sau này mở rộng thêm tính năng hỏi đáp trên tài liệu học chọn lọc, mình sẽ đo xem khi nào mô hình dẫn được nguồn đúng và khi nào chỉ đoán, trước khi quyết định có cần bổ sung lớp truy xuất hay không.
+Với Ownword, người học tiếng Anh cũng thường tự học vào nhiều khung giờ khác nhau và cần được hỗ trợ ngay mà không cần có người hướng dẫn trực sẵn. Lấy cảm hứng từ câu chuyện chatbot của anh leader IT, mình chú trọng hơn vào việc hoàn thiện giao diện và AI prompt sao cho các tác vụ quen thuộc — như mô tả ý để tìm từ hay nhận phản hồi luyện tập — luôn vận hành trơn tru theo yêu cầu mà vẫn kiểm soát tốt luồng request và quota.
 
 ## Tài liệu tham khảo
 
 - [Lịch trình từ ban tổ chức](https://luma.com/8fe9vvps)
 - [Thông tin sự kiện](https://allai.events/event/buildrathon-kickoff-code-the-future-with-cmc-global)
-- [Cách hoạt động của Amazon Bedrock Knowledge Bases](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html)

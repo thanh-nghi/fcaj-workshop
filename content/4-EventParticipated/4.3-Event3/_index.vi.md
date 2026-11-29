@@ -16,40 +16,32 @@ pre: " <b>4.3.</b> "
 
 ## Tổng quan sự kiện
 
-Trong buổi Fireside Chat thuộc khuôn khổ First Cloud AI Journey, Tiến sĩ Werner Vogels chia sẻ về những sự cố cơ sở dữ liệu từng xảy ra tại Amazon, cách giữ dịch vụ sẵn sàng ở quy mô lớn, tư duy chi phí theo mức sử dụng thực tế và trách nhiệm của người kỹ sư trong kỷ nguyên AI. Điều đọng lại sâu sắc nhất với mình là cách ông luôn bắt đầu từ trải nghiệm thực tế của người dùng hoặc đội ngũ vận hành trước khi bàn đến lựa chọn công nghệ.
+Buổi Fireside Chat cùng Tiến sĩ Werner Vogels trong khuôn khổ First Cloud AI Journey là một trong những sự kiện đáng nhớ nhất kỳ thực tập của mình. Thay vì chỉ nói sâu về một dịch vụ AWS cụ thể, ông chia sẻ rất chân thực về cách người kỹ sư phát triển sự nghiệp, vai trò của AI trong công việc hiện đại và điều cốt lõi nhất khi xây dựng một sản phẩm phần mềm.
 
 {{< event-photo file="fireside_1.jpg" alt="Slide mở đầu của First Cloud AI Journey ghi chủ đề và ngày 02/10/2026" caption="Slide mở đầu buổi Fireside Chat ngày 02/10/2026." >}}
 
-## Những điểm rút ra đáng chú ý
+## Những điều đọng lại sâu sắc nhất
 
-### Để mẫu truy cập dữ liệu dẫn dắt lựa chọn cơ sở dữ liệu
+### Học rộng để củng cố và hiểu sâu hơn vai trò của chính mình
 
-Sau một sự cố lớn vào mùa mua sắm cao điểm, Amazon phân tích lại các truy vấn thực tế gửi xuống cơ sở dữ liệu và nhận ra phần lớn chỉ là thao tác tìm kiếm theo khóa (như lấy giỏ hàng theo ID) chứ không cần join phức tạp. Quan sát này đã thúc đẩy sự ra đời của Dynamo—hệ thống lưu trữ khóa-giá trị phân tán tiền thân của Amazon DynamoDB—ưu tiên tính sẵn sàng và dùng phiên bản đối tượng để xử lý xung đột ghi. Bài học mình rút ra là luôn liệt kê rõ các luồng đọc/ghi phổ biến trước khi chọn database, đồng thời thiết kế sẵn cách ứng dụng xử lý khi dữ liệu đọc bị trễ hoặc thao tác ghi được thử lại.
+Điều đầu tiên mình nhớ rất rõ từ lời Tiến sĩ Werner Vogels là **việc học rộng** không làm mình bị loãng chuyên môn, mà ngược lại còn giúp củng cố và hiểu sâu hơn vai trò công việc của bản thân khi kết hợp với các vị trí khác. Khi hiểu thêm công việc của các mảng xung quanh, mình sẽ thấy rõ phần việc mình đang làm ghép nối với cả hệ thống như thế nào. Với cá nhân mình đang làm Frontend và AI prompt, việc học thêm về Backend và hạ tầng AWS giúp mình đưa ra các quyết định thiết kế sát thực tế hơn rất nhiều.
 
-### Đo độ trễ ở nhóm chậm nhất và diễn tập sự cố bằng GameDay
+### Kỹ năng giao tiếp — kỹ năng bị đánh giá thấp nhất ở các kỹ sư
 
-Hai thói quen vận hành rất đáng áp dụng mà mình ghi nhận được:
-- **Theo dõi tail latency thay vì chỉ nhìn trung bình:** Nếu P99.9 ở mức 2 giây, nghĩa là 99,9% yêu cầu xong trong 2 giây nhưng vẫn có nhóm người dùng cuối chịu độ trễ lớn hơn nhiều—điều mà chỉ số trung vị đẹp đẽ dễ che khuất.
-- **Tổ chức GameDay:** Chủ động tạo lỗi có kiểm soát để kiểm tra đồng bộ khả năng phát hiện cảnh báo, chuyển sang dự phòng và khôi phục dữ liệu. Việc ghi lại thời điểm cảnh báo nổ, ai xử lý và tính năng nào hồi phục trước giúp đội ngũ phản ứng bình tĩnh khi sự cố thật xảy ra.
-
-### Gắn đầu tư độ tin cậy với luồng sử dụng cốt lõi
-
-Bàn về mô hình trả phí theo mức dùng trên cloud, Tiến sĩ Vogels nhấn mạnh việc cân nhắc xem mỗi khoản đầu tư hạ tầng mang lại giá trị gì cho người dùng. Tăng dự phòng chỉ thực sự đáng giá khi bảo vệ được những thao tác quan trọng; với một bản thử nghiệm quy mô nhỏ, việc ước lượng chi phí hằng tháng và chạy thử quy trình sao lưu—khôi phục quan trọng hơn nhiều so với tối ưu quá sớm.
+Một khoảnh khắc khác làm mình cực kỳ ấn tượng là khi MC hỏi kỹ năng nào hiện đang bị đánh giá thấp nhất đối với các kỹ sư, và ông đã trả lời đó chính là **kỹ năng giao tiếp**. Câu trả lời này đánh trúng điểm yếu của chính mình trong kỳ thực tập, khi mình cũng tự nhận thấy kỹ năng teamwork và viết tài liệu là phần bản thân cần cải thiện nhiều nhất. Nghe chính CTO của Amazon nhấn mạnh điều này giúp mình ý thức rõ hơn rằng làm kỹ sư không chỉ là code tốt, mà còn phải biết trao đổi rõ ràng và phối hợp ăn ý với đồng đội.
 
 {{< event-photo file="fireside_2.jpg" alt="Tiến sĩ Werner Vogels trao đổi cùng người dẫn chương trình" caption="Tiến sĩ Werner Vogels chia sẻ tại buổi tọa đàm." >}}
 
-### Giữ vững quyền làm chủ kỹ thuật khi lập trình cùng AI
+### Vai trò của AI trong công việc và user stories là cội nguồn của tất cả
 
-Khái niệm "Renaissance developer" mà ông nhắc đến là sự kết hợp giữa nền tảng kỹ thuật vững chắc, tính tò mò, tư duy hệ thống và khả năng giao tiếp mạch lạc. Dù AI có thể hỗ trợ viết nhanh một phần luồng đăng nhập, người kỹ sư vẫn phải nắm rõ vòng đời phiên làm việc, kiểm tra chặt chẽ quyền truy cập và tự kiểm thử cả trường hợp thành công lẫn thất bại.
+Bên cạnh đó, Tiến sĩ Vogels cũng nhấn mạnh vai trò ngày càng lớn của AI trong công việc hằng ngày, nhưng luôn gắn nó với một nguyên tắc cốt lõi: **user stories là cội nguồn của tất cả**. Dù mô hình AI có mạnh hay hạ tầng cloud có hiện đại đến đâu, mọi lựa chọn kỹ thuật cuối cùng vẫn phải quay về câu hỏi nó giải quyết bài toán gì cho người dùng thật.
 
-## Liên hệ với Ownword
+## Liên hệ với dự án Ownword
 
-Trên Ownword, người học sẽ cảm nhận ngay nếu quá trình đăng nhập, tra cứu theo ngữ cảnh hoặc tải lại WordBoard bị chậm. Mình muốn đo tách bạch thời gian của từng bước để không bị con số trung bình đánh lừa. Với kịch bản kiểm thử khôi phục, mình sẽ thử ngắt kết nối tra cứu trên tài khoản test để đảm bảo ứng dụng báo lỗi rõ ràng, cho phép thử lại và vẫn giữ nguyên toàn bộ từ vựng đã lưu trên WordBoard.
+Ba bài học này ảnh hưởng trực tiếp đến cách mình nhìn nhận công việc trên Ownword cũng như định hướng kỹ sư AI sau này. Thay vì chỉ tối ưu giao diện hay chỉnh AI prompt một cách rời rạc, mình muốn luôn bắt đầu từ user story của người học, chủ động giao tiếp sớm và rõ ràng hơn với các bạn làm Backend/AWS, đồng thời tiếp tục học rộng để hiểu bức tranh tổng thể của cả sản phẩm.
 
 {{< event-photo file="fireside_3.jpg" alt="Ảnh nhóm cùng người tham dự sự kiện First Cloud AI Journey" caption="Chụp ảnh kỷ niệm cùng các bạn trong nhóm tại sự kiện." >}}
 
 ## Tài liệu tham khảo
 
 - [Bài tổng kết trên AWS Builder Center](https://builder.aws.com/content/3KBSLeKsdkk6uMUPq7d9Xxa5jbS/the-invariable-lessons-of-tech-and-humanity-key-takeaways-from-amazon-cto-werner-vogels)
-- [Bài báo Dynamo của Amazon](https://www.amazon.science/publications/dynamo-amazons-highly-available-key-value-store)
-- [Bài viết của Werner Vogels về Renaissance developer](https://www.allthingsdistributed.com/2025/11/tech-predictions-for-2026-and-beyond.html)

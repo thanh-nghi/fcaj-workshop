@@ -14,7 +14,7 @@ pre: " <b>4.2.</b> "
 
 ## Event program
 
-The Buildrathon kickoff introduced the competition goals, evaluation criteria, and an overview of generative AI on AWS before moving into a career panel and a hands-on AI agent exercise.
+The Buildrathon kickoff introduced the competition goals, judging criteria, and an overview of generative AI on AWS, followed by a career and industry sharing session and a short hands-on exercise on building AI agents.
 
 | Local time | Topic |
 |---|---|
@@ -27,35 +27,25 @@ The Buildrathon kickoff introduced the competition goals, evaluation criteria, a
 
 {{< event-photo file="cmc.jpg" alt="Group photo next to CMC Global and First Cloud AI Journey signage" caption="Group photo at the Buildrathon kickoff at Bitexco Financial Tower." >}}
 
-## Key takeaways
+## What stood out to me
 
-### Scope an agent task so it can be judged objectively
+### Solving timezone gaps between Business and IT with an AI agent
 
-Reviewing the judging criteria changed how I think about short technical demos. Rather than building an open-ended assistant, it is far more effective to scope a focused task—such as answering support questions from a curated document set—and demonstrate both a grounded answer with its supporting passage and how the agent behaves when a question falls outside the source material.
+The session that resonated with me the most was a story shared by an IT team leader about a real chatbot/agent his team built for their organization. They faced a very practical coordination problem: their Business teams and IT teams were located in different regions with major timezone differences. Whenever a business user had a routine request or operational question outside IT working hours, work either stalled until the next day or forced engineers into tiring off-hours support.
 
-### Separate prompt instructions, retrieval, and tool permissions
+### Automating tasks that do not need 24/7 human staffing
 
-The hands-on segment broke an agent workflow into three distinct responsibilities:
-- **Prompting** sets the role, constraints, and expected output format.
-- **Knowledge bases (RAG)** supply verifiable context retrieved from documents.
-- **Tools** let the agent execute actions when permitted.
+What made that solution compelling was how clearly it defined the agent's job. Instead of trying to replace engineers completely, the team built the agent to take over repetitive, well-scoped tasks that did not require a human sitting on call 24/7. Routine checks and standard inquiries were handled immediately across timezones, while complex issues still went to the IT team. Hearing a concrete production use case like that made the value of AI agents far more tangible than abstract demos.
 
-Keeping these layers separate matters for safety: answering a policy question only requires read-only retrieval, whereas modifying a record requires explicit authorization checks before any tool runs.
+### Grounding prompts in real operational workflows
 
-### Test failure modes when evidence is weak or missing
+During the hands-on exercise right after, connecting that real-world story to prompt design and knowledge bases made everything click: an AI agent is only as useful as how well its prompts and data sources reflect the actual friction users experience every day.
 
-To evaluate an agent properly, I would test three cases in sequence: a straightforward question covered by the documents, an ambiguous request that requires clarification, and an out-of-scope question where the agent should decline to guess. If the agent has write tools, I would also verify that read-only prompts never trigger unintended state changes.
+## How this connects to Ownword
 
-### Frame engineering decisions around user outcomes
-
-During the career talk and Q&A, speakers emphasized explaining technical work from the user's perspective. In an interview or project review, starting with the concrete user friction, walking through one deliberate design choice, and backing it up with a reproducible test communicates far more clearly than listing tools.
-
-## Applying this to Ownword
-
-For an Ownword walkthrough, I would test the core happy path—searching a concept, saving a word, and reopening it in WordBoard—alongside edge cases like an empty search result or saving a duplicate entry. If we later add Q&A over curated study materials, I would benchmark when the model cites an actual passage versus when it hallucinates before deciding whether to introduce retrieval.
+In Ownword, English learners also study on their own schedules and expect immediate support without waiting for a teacher. Inspired by the IT leader's chatbot story, I focused on shaping Ownword's frontend interactions and AI prompts so common learning tasks—like searching for a word from a rough description or getting quick practice feedback—can run reliably on demand, while keeping request flow and quota handling under control.
 
 ## References
 
 - [Organizer's agenda](https://luma.com/8fe9vvps)
 - [Event date listing](https://allai.events/event/buildrathon-kickoff-code-the-future-with-cmc-global)
-- [How Amazon Bedrock Knowledge Bases works](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html)

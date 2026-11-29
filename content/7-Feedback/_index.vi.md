@@ -6,24 +6,25 @@ chapter: false
 pre: " <b>7.</b> "
 ---
 
-## Môi trường học tập
+## Áp lực lớn nhưng học được rất nhanh
 
-Nếu có bạn bè hỏi về First Cloud AI Journey, mình chắc chắn sẽ khuyên các bạn tham gia. Điều khiến mình ấn tượng nhất là tinh thần cởi mở và ham học hỏi ở đây. Trong suốt thời gian cùng nhóm xây dựng **Ownword**, mình luôn cảm thấy thoải mái khi đặt câu hỏi hay trao đổi ý tưởng, nhờ vậy những buổi gỡ lỗi căng thẳng cũng trở thành dịp cả nhóm cùng học thêm được điều mới.
+Nhìn lại ba tháng tham gia First Cloud AI Journey, ấn tượng rõ nhất với mình là nhịp độ làm việc khá áp lực — nhưng cũng chính nhờ vậy mà mình tiến bộ rất nhanh. Việc vừa phải theo kịp các mốc tiến độ hằng tuần, vừa học kiến thức AWS, vừa trực tiếp xây dựng **Ownword** đôi lúc khiến mình khá căng thẳng. Tuy nhiên, áp lực thực chiến đó đã kéo mình ra khỏi vùng an toàn và giúp mình tiếp thu nhanh hơn nhiều so với việc tự học thông thường.
 
-## Sự đồng hành của mentor và các anh chị admin
+## Buổi demo "đóng vai người dùng thật" đáng nhớ
 
-Mỗi khi nhóm gặp vướng mắc, mentor và các anh chị admin luôn sẵn sàng dành thời gian hỗ trợ. Các anh chị rất kiên nhẫn giải thích lại những phần mình chưa nắm vững, giúp mình mạnh dạn hỏi sâu hơn để hiểu đúng bản chất. Đặc biệt, những góp ý dành cho Ownword luôn đi thẳng vào vấn đề và rất cụ thể, giúp nhóm biết rõ bước tiếp theo cần cải thiện ở đâu.
+Kỷ niệm mà mình nhớ nhất trong cả kỳ thực tập là một buổi demo khi nhóm thử trải nghiệm Ownword đúng như một người dùng thực thụ thay vì chỉ bấm theo kịch bản quen thuộc của người lập trình. Ngay lúc đó, lỗi xuất hiện ở rất nhiều chỗ khác nhau, từ luồng thao tác giao diện đến các vấn đề về request và quota. Cảm giác lúc ấy vừa lo vừa rối, nhưng chính quá trình cùng nhau lần ra từng lỗi và tìm cách khắc phục đã giúp mình hiểu sâu hơn rất nhiều về sự khác biệt giữa "chạy được trên máy" và "dùng ổn ngoài thực tế".
 
-## Trưởng thành qua dự án Ownword
+## Lời cảm ơn gửi đến đồng đội và các anh chị mentor
 
-Trải nghiệm đáng nhớ nhất với mình là được cùng đồng đội tự tay xử lý các sự cố thực tế trên AWS. Có những lần cả nhóm ngồi lần từng quyền IAM bị thiếu; chính quá trình cùng nhau tháo gỡ đó giúp mình hiểu sâu hơn cách các dịch vụ kết nối với nhau thay vì chỉ nhớ lý thuyết.
+Mình muốn gửi lời cảm ơn chân thành đến các bạn đồng đội đã luôn đồng hành, hỗ trợ và cùng nhau vượt qua những giai đoạn sửa lỗi căng thẳng của Ownword. Bên cạnh đó, mình rất biết ơn các anh chị mentor đã luôn tận tình lắng nghe và góp ý rất thẳng thắn, chi tiết cho sản phẩm của nhóm. Nhờ những nhận xét sát thực tế của các anh chị mà tụi mình nhìn ra nhiều lỗ hổng quan trọng để hoàn thiện dự án tốt hơn sau mỗi vòng kiểm tra.
 
-Khoảnh khắc mình tự hào nhất là lần đầu tiên Ownword được phát hành công khai. Sau nhiều tháng xây dựng tính năng, xử lý các tình huống phát sinh và hoàn thiện hạ tầng, cảm giác tự tay mở đường dẫn ứng dụng thật và thấy mọi luồng chạy mượt mà như kỳ vọng thực sự rất đáng nhớ.
+## Hành trang cho chặng đường sắp tới
 
-## Ý nghĩa với định hướng nghề nghiệp
+Là sinh viên ngành Trí tuệ nhân tạo tại Đại học FPT, việc trực tiếp phụ trách Frontend và AI prompt cho Ownword giúp mình nhận ra làm sản phẩm AI không chỉ dừng lại ở việc viết prompt hay hay chọn mô hình mạnh, mà còn là cách giao diện xử lý độ trễ, giới hạn quota và những thao tác bất ngờ từ người dùng trên nền tảng cloud thật. Ba tháng này giúp mình hình dung rõ ràng hơn những kỹ năng cần tiếp tục trau dồi để theo đuổi con đường kỹ sư AI.
 
-Là sinh viên ngành Trí tuệ nhân tạo tại Đại học FPT, mục tiêu của mình là trở thành một kỹ sư AI. Thực tế cho thấy các sản phẩm AI không thể chỉ nằm trên notebook mà phải vận hành ổn định trên hạ tầng đám mây cùng xác thực, API và giám sát. Kỳ thực tập tại AWS và hành trình xây dựng Ownword đã giúp mình bước qua khoảng cách đó, hiểu rõ cần chuẩn bị gì để đưa một ứng dụng AI đến tay người dùng thật.
+## Góp ý cho các khóa sau
 
-## Một góp ý nhỏ
+Để chương trình First Cloud AI Journey ngày càng hoàn thiện hơn cho các bạn khóa tiếp theo, mình có hai đề xuất nhỏ:
 
-Một vài bài hướng dẫn lab có phần giao diện hoặc thao tác hơi cũ so với AWS Console hiện tại, đôi lúc khiến nhóm mất thêm thời gian đối chiếu. Dù việc tự tìm cách khắc phục giúp tụi mình rèn khả năng tự gỡ lỗi, mình nghĩ nếu các bài lab được rà soát và cập nhật định kỳ hơn thì các bạn khóa sau sẽ tiếp cận thuận lợi hơn nhiều.
+- **Hướng dẫn kết nối và phối hợp nhóm sớm hơn:** Với những nhóm mới ghép ở đầu kỳ, việc tìm tiếng nói chung và chia nhịp làm việc không phải lúc nào cũng trơn tru ngay từ đầu. Nếu chương trình có thêm hướng dẫn hoặc vài hoạt động gợi ý cách kết nối nhóm, phân công vai trò và đồng bộ tiến độ ngay tuần đầu thì các nhóm sẽ bắt nhịp nhanh và hiệu quả hơn.
+- **Bổ sung thêm các chủ đề chuyên sâu về AI:** Bên cạnh nền tảng hạ tầng AWS vốn đã rất tốt, nếu có thêm các buổi chia sẻ đi sâu hơn vào AI ứng dụng — như đánh giá chất lượng prompt, tối ưu quota/chi phí gọi mô hình, bảo mật khi dùng AI và cách tích hợp luồng AI ổn định vào ứng dụng web — sẽ rất hữu ích cho các bạn làm dự án có yếu tố AI.
