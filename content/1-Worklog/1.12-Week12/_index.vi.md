@@ -8,22 +8,16 @@ pre: " <b> 1.12. </b> "
 
 ### Mục tiêu tuần 12:
 
-* Tìm hiểu kiến trúc AWS AppSync và mô hình GraphQL API được quản lý toàn diện hỗ trợ kết nối đa nguồn dữ liệu và cập nhật thời gian thực.
-* Xây dựng các Unit Resolver bằng Velocity Template Language (VTL) kết nối trực tiếp Amazon DynamoDB cho đầy đủ thao tác CRUD, phân trang và truy vấn qua chỉ mục.
-* Áp dụng cơ chế Optimistic Concurrency Control (expectedVersion) và thao tác với cấu trúc dữ liệu phức tạp (String Set, List of Maps) trong DynamoDB thông qua GraphQL.
+* Hoàn thiện chương kiểm chứng hệ thống, dự toán chi phí hằng tháng và dọn dẹp tài nguyên cho Workshop Ownword.
+* Rà soát toàn bộ nội dung Workshop Ownword cùng báo cáo thực tập, gửi duyệt và **đợi feedback của mentor** (nội dung worklog cập nhật đến ngày 30/11/2026).
 
 ### Các công việc cần triển khai trong tuần này:
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
-| 2 | - **Phần 3: AWS AppSync & GraphQL – Tổng quan & Chuẩn bị** <br>&emsp; + Tìm hiểu kiến trúc AWS AppSync kết nối đa nguồn dữ liệu (DynamoDB, Lambda, HTTP endpoints), tối ưu truy vấn và real-time subscriptions <br>&emsp; + Khởi tạo bảng DynamoDB AppSyncTutorial-Post qua CloudFormation template có sẵn <br>&emsp; + Tạo GraphQL API AWSAppSyncTutorial (Design from scratch), định nghĩa schema ban đầu và kết nối Data Source PostDynamoDBTable qua IAM role | 30/11/2026 | 30/11/2026 | <https://000086.awsfcaj.com/> <br> <https://000086.awsfcaj.com/2-tutorial-dynamodb-resolvers/> |
-| 3 | - **Phần 3 (tiếp): DynamoDB Resolvers – PutItem & GetItem** <br>&emsp; + Gắn Unit Resolver viết bằng Velocity Template Language (VTL) vào mutation addPost với request mapping template PutItem và kiểm thử thêm bài viết vào bảng <br>&emsp; + Gắn VTL resolver vào query getPost truyền tham số id ánh xạ thao tác GetItem để truy xuất chi tiết bài viết từ DynamoDB | 01/12/2026 | 01/12/2026 | <https://000086.awsfcaj.com/2-tutorial-dynamodb-resolvers/> |
-| 4 | - **Phần 3 (tiếp): UpdateItem, Quản lý xung đột & DeleteItem** <br>&emsp; + Viết VTL resolver cho updatePost dùng Update Expression; nâng cấp hỗ trợ cập nhật từng trường và tích hợp Optimistic Concurrency Control qua điều kiện expectedVersion <br>&emsp; + Bổ sung 2 mutation upvotePost và downvotePost sử dụng biểu thức số học ADD để tăng/giảm lượt bình chọn <br>&emsp; + Gắn resolver cho deletePost kèm điều kiện expectedVersion nhằm đảm bảo chỉ xóa bản ghi khi phiên bản dữ liệu trùng khớp | 02/12/2026 | 02/12/2026 | <https://000086.awsfcaj.com/2-tutorial-dynamodb-resolvers/> |
-| 5 | - **Phần 3 (tiếp): Scan phân trang & Query qua Index** <br>&emsp; + Định nghĩa kiểu dữ liệu PaginatedPosts và query allPost(count, nextToken); viết VTL mapping template hỗ trợ giới hạn số lượng và phân trang theo token <br>&emsp; + Bổ sung query allPostsByAuthor(author, count, nextToken) trỏ tới chỉ mục author-index trong DynamoDB để lọc danh sách bài viết theo tác giả | 03/12/2026 | 03/12/2026 | <https://000086.awsfcaj.com/2-tutorial-dynamodb-resolvers/> |
-| 6 | - **Phần 3 (tiếp): Cấu trúc dữ liệu phức tạp & Dọn dẹp tài nguyên** <br>&emsp; + Thao tác dạng Set: thêm thuộc tính tags: [String!], xây dựng query allPostsByTag (contains) và mutation addTag/removeTag (toán tử ADD/DELETE trên String Set) <br>&emsp; + Thao tác List of Maps: khai báo kiểu Comment (author, comment) và mảng comments: [Comment!], tạo mutation addComment dùng list_append chèn bình luận trực tiếp <br>&emsp; + Dọn dẹp toàn bộ AppSync GraphQL API, CloudFormation Stack bảng DynamoDB và IAM Roles liên quan | 04/12/2026 | 04/12/2026 | <https://000086.awsfcaj.com/> |
+| 2 | - **Hoàn thiện Workshop Ownword – Kiểm chứng, Dự toán chi phí & Dọn tài nguyên:** <br>&emsp; + Hoàn tất các bước kiểm chứng chấp nhận (kiểm tra dữ liệu WordBoard trong RDS, đối chiếu CloudWatch Logs liên kết Google, kiểm thử từ chối yêu cầu không hợp lệ), lập bảng dự toán tối ưu chi phí hằng tháng và danh sách dọn tài nguyên tại [5.7 Kiểm chứng, chi phí và dọn tài nguyên](../../5-workshop/5.7-verification/) <br> - **Gửi duyệt Workshop & Đợi feedback của mentor:** <br>&emsp; + Rà soát toàn bộ các chương trong [Workshop Ownword](../../5-workshop/) và báo cáo thực tập đảm bảo đồng bộ giữa bản Tiếng Việt và Tiếng Anh <br>&emsp; + Gửi bản hoàn thiện cho mentor và **đợi feedback của mentor** để tiếp thu, chỉnh sửa và chốt bản cuối cùng | 30/11/2026 | 30/11/2026 | [5.7 Kiểm chứng, chi phí và dọn tài nguyên](../../5-workshop/5.7-verification/) <br> [Workshop Ownword](../../5-workshop/) |
 
-### Kết quả đạt được tuần 12:
+### Tình trạng tuần 12 (cập nhật đến 30/11/2026):
 
-* **Làm chủ AWS AppSync & VTL**: Thiết kế thành công GraphQL schema và viết trực tiếp VTL mapping template kết nối AWS AppSync với DynamoDB mà không cần qua tầng Lambda trung gian.
-* **Xử lý truy vấn & Kiểm soát đồng thời**: Triển khai đầy đủ CRUD, phân trang theo nextToken, truy vấn qua Secondary Index (author-index) và chống xung đột ghi đè bằng expectedVersion.
-* **Thao tác cấu trúc dữ liệu nâng cao**: Xử lý hiệu quả các kiểu dữ liệu lồng nhau như String Set (tags) và List of Maps (comments với list_append) trực tiếp ở tầng resolver, đồng thời dọn dẹp sạch tài nguyên sau thực hành.
+* **Hoàn thiện trọn bộ Workshop Ownword**: Đã hoàn thành chương cuối [Kiểm chứng, chi phí và dọn tài nguyên](../../5-workshop/5.7-verification/), khép lại đủ 7 thành phần của [Workshop Ownword](../../5-workshop/) (từ 5.1 đến 5.7).
+* **Đợi feedback của mentor**: Đã gửi toàn bộ workshop và báo cáo thực tập để mentor góp ý; hiện đang đợi feedback của mentor để hiệu chỉnh và hoàn thiện lần cuối.

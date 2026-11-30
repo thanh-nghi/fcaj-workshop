@@ -8,7 +8,7 @@ pre: " <b> 1. </b> "
 
 This page summarizes the 12-week internship worklog at First Cloud AI Journey (FCAJ), covering core AWS services, Serverless/Microservices architectures, CI/CD automation, observability, and hands-on project implementation.
 
-The 3-month (12-week) internship roadmap is organized week by week as follows:
+The 3-month (12-week) internship roadmap (updated through 30/11/2026) is organized week by week as follows:
 
 **Week 1:** [Deploying Amazon RDS Multi-AZ with EC2 and scaling applications using Load Balancer & Auto Scaling Group](1.1-week1/)
 
@@ -22,14 +22,14 @@ The 3-month (12-week) internship roadmap is organized week by week as follows:
 
 **Week 6:** [Building DevAx Microservices-SPA on S3 with Cognito/X-Ray and exploring AWS Messaging & Real-time Streaming (SQS, SNS, Kinesis, IoT Core, Elasticsearch)](1.6-week6/)
 
-**Week 7:** [Applying AWS AI services (Polly, Rekognition, Lex) and orchestrating workflows with AWS Step Functions](1.7-week7/)
+**Week 7:** [Applying AWS AI services (Polly, Rekognition, Lex), orchestrating AWS Step Functions, and drafting Ownword Workshop Overview & Prerequisites](1.7-week7/)
 
-**Week 8:** [Building the Serverless Bookstore with event-driven S3 Lambda image resizing, Amazon DynamoDB, and API Gateway](1.8-week8/)
+**Week 8:** [Building the Serverless Bookstore (S3, Lambda, DynamoDB, API Gateway) and documenting Ownword Workshop Architecture & Data Flow](1.8-week8/)
 
-**Week 9:** [Automating Serverless Bookstore deployment with AWS SAM and integrating Amazon Cognito authentication](1.9-week9/)
+**Week 9:** [Automating Serverless Bookstore with AWS SAM & Cognito and completing Ownword Workshop Lightsail & Private RDS Setup](1.9-week9/)
 
-**Week 10:** [Configuring custom domains and SSL/TLS (ACM, Route 53, CloudFront) and asynchronous order processing with SQS & SNS](1.10-week10/)
+**Week 10:** [Configuring custom domains, SSL/TLS, SQS/SNS order processing, and completing Ownword Workshop Auth, Deploy & CloudFront](1.10-week10/)
 
-**Week 11:** [Building CI/CD pipelines for SAM Backend & React Front-end with AWS CodePipeline and monitoring with CloudWatch & AWS X-Ray](1.11-week11/)
+**Week 11:** [Building CodePipeline CI/CD, CloudWatch/X-Ray monitoring, and completing Ownword Workshop RDS Backups & Monitoring](1.11-week11/)
 
-**Week 12:** [Building GraphQL APIs with AWS AppSync and writing direct Amazon DynamoDB VTL Resolvers](1.12-week12/)
+**Week 12:** [Completing Ownword Workshop Verification, Cost & Cleanup and waiting for mentor feedback (updated through 30/11/2026)](1.12-week12/)
