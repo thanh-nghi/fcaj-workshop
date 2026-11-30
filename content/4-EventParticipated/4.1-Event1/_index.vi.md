@@ -34,8 +34,6 @@ Bên cạnh bảo mật, mình cũng rất ấn tượng với cách các doanh 
 
 Là người phụ trách Frontend và AI prompt trong Ownword, những chia sẻ này giúp mình nhìn lại ứng dụng của nhóm cẩn trọng hơn dưới góc độ bảo mật. Ngay cả ở quy mô dự án thực tập, mình cũng cần chú ý không để lộ khóa API hay logic prompt ở phía trình duyệt, xử lý dữ liệu đầu vào của người học an toàn và kết hợp giới hạn request/quota hợp lý để tránh bị lạm dụng hoặc phát sinh chi phí bất thường.
 
-{{< event-photo file="cloud_day_3.jpg" alt="Thẻ tham dự ghi tên Lê Phan Thanh Nghi và FPT University" caption="Thẻ tham dự của mình tại AWS Cloud and AI Day Hanoi 2026." >}}
-
 ## Tài liệu tham khảo
 
 - [Tổng quan hội nghị](https://aws.amazon.com/events/cloud-day-hanoi/)

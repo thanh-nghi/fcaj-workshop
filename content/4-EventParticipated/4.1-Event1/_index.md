@@ -34,8 +34,6 @@ Another big takeaway was seeing how enterprise teams in Vietnam leverage the **A
 
 Working on Ownword's frontend and AI prompts, these enterprise lessons made me look at our own application with a much more security-conscious mindset. Even for a student project, I need to make sure API keys and prompt logic stay safely on the server side, user inputs are handled cleanly without leaking private data, and request/quota controls protect the app from misuse or unexpected cost spikes.
 
-{{< event-photo file="cloud_day_3.jpg" alt="Conference badge showing Le Phan Thanh Nghi and FPT University" caption="My attendance badge for AWS Cloud and AI Day Hanoi 2026." >}}
-
 ## References
 
 - [Conference overview](https://aws.amazon.com/events/cloud-day-hanoi/)
