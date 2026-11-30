@@ -8,7 +8,7 @@ pre: " <b> 1.7. </b> "
 
 ### Week 7 Objectives:
 
-* Explore and apply AWS AI services—Amazon Polly, Amazon Rekognition, and Amazon Lex—to add speech synthesis, computer vision, and conversational capabilities to cloud applications.
+* Explore and apply AWS AI services (Amazon Polly, Amazon Rekognition, and Amazon Lex) to add speech synthesis, computer vision, and conversational capabilities to cloud applications.
 * Build event-driven visual recognition and serverless chatbot fulfillment workflows integrating Cognito, S3, API Gateway, Lambda, and DynamoDB.
 * Understand distributed workflow orchestration with AWS Step Functions, including state machines, conditional branching, human-in-the-loop callbacks, error handling, and parallel execution.
 * Practice defining, deploying, and automating serverless workflows as Infrastructure as Code using AWS SAM and Amazon States Language (ASL).

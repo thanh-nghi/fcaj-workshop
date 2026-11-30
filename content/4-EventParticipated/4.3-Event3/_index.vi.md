@@ -26,7 +26,7 @@ Buổi Fireside Chat cùng Tiến sĩ Werner Vogels trong khuôn khổ First Clo
 
 Điều đầu tiên mình nhớ rất rõ từ lời Tiến sĩ Werner Vogels là **việc học rộng** không làm mình bị loãng chuyên môn, mà ngược lại còn giúp củng cố và hiểu sâu hơn vai trò công việc của bản thân khi kết hợp với các vị trí khác. Khi hiểu thêm công việc của các mảng xung quanh, mình sẽ thấy rõ phần việc mình đang làm ghép nối với cả hệ thống như thế nào. Với cá nhân mình đang làm Frontend và AI prompt, việc học thêm về Backend và hạ tầng AWS giúp mình đưa ra các quyết định thiết kế sát thực tế hơn rất nhiều.
 
-### Kỹ năng giao tiếp — kỹ năng bị đánh giá thấp nhất ở các kỹ sư
+### Kỹ năng giao tiếp: kỹ năng bị đánh giá thấp nhất ở các kỹ sư
 
 Một khoảnh khắc khác làm mình cực kỳ ấn tượng là khi MC hỏi kỹ năng nào hiện đang bị đánh giá thấp nhất đối với các kỹ sư, và ông đã trả lời đó chính là **kỹ năng giao tiếp**. Câu trả lời này đánh trúng điểm yếu của chính mình trong kỳ thực tập, khi mình cũng tự nhận thấy kỹ năng teamwork và viết tài liệu là phần bản thân cần cải thiện nhiều nhất. Nghe chính CTO của Amazon nhấn mạnh điều này giúp mình ý thức rõ hơn rằng làm kỹ sư không chỉ là code tốt, mà còn phải biết trao đổi rõ ràng và phối hợp ăn ý với đồng đội.
 

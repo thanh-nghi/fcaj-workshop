@@ -6,26 +6,22 @@ chapter: false
 pre: " <b>6.</b> "
 ---
 
-Trong kỳ thực tập First Cloud AI Journey (14/09/2026 – 13/12/2026), mình cùng nhóm phát triển **Ownword** — ứng dụng web giúp người học tiếng Anh chuyển hóa vốn từ vựng thụ động thành từ có thể chủ động nhớ và sử dụng. Là sinh viên ngành Trí tuệ nhân tạo tại Đại học FPT, vai trò chính của mình trong dự án là **phát triển Frontend** và **thiết kế AI prompt**, song song với việc tìm hiểu cách ứng dụng được triển khai và vận hành trên AWS như đã trình bày ở phần [Workshop Ownword](../5-workshop/).
+Trong kỳ thực tập First Cloud AI Journey (14/09/2026 – 13/12/2026), mình cùng nhóm phát triển **Ownword**, một ứng dụng web giúp người học tiếng Anh chuyển hóa vốn từ vựng thụ động thành từ có thể chủ động nhớ và sử dụng. Là sinh viên ngành Trí tuệ nhân tạo tại Đại học FPT, vai trò chính của mình trong dự án là **phát triển Frontend** và **thiết kế AI prompt**, song song với việc tìm hiểu cách ứng dụng được triển khai và vận hành trên AWS như đã trình bày ở phần [Workshop Ownword](../5-workshop/).
 
-Nhìn lại ba tháng vừa qua, nhịp độ thực tập khá áp lực nhưng lại giúp mình học nhanh và trưởng thành rõ rệt. Đồng thời, quá trình làm dự án thật cũng chỉ ra rất rõ những điểm mình còn yếu, đặc biệt là kỹ năng đọc — viết tài liệu kỹ thuật và cách phối hợp làm việc nhóm.
+Nhìn lại ba tháng vừa qua, nhịp độ thực tập khá áp lực nhưng lại giúp mình học nhanh và trưởng thành rõ rệt. Đồng thời, quá trình làm dự án thật cũng chỉ ra rất rõ những điểm mình còn yếu, đặc biệt là kỹ năng đọc và viết tài liệu kỹ thuật cũng như cách phối hợp làm việc nhóm.
 
 ## Bảng tự đánh giá
 
 | STT | Tiêu chí | Nội dung tự đánh giá | Tốt | Khá | Trung bình |
 | ---: | --- | --- | :---: | :---: | :---: |
-| 1 | Tinh thần làm việc | Giữ sự tập trung, bền bỉ và sẵn sàng bám sát các đầu việc khó | ✅ | ⬜ | ⬜ |
-| 2 | Tính chủ động | Tự chủ nhận việc, chủ động thử nghiệm prompt và phát hiện sớm lỗi giao diện | ✅ | ⬜ | ⬜ |
-| 3 | Phát triển Frontend | Xây dựng giao diện và các luồng tương tác cho người học trên Ownword | ✅ | ⬜ | ⬜ |
-| 4 | Thiết kế AI prompt | Tinh chỉnh prompt để kết quả tra cứu và luyện tập từ vựng hữu ích, dễ hiển thị | ✅ | ⬜ | ⬜ |
-| 5 | Giải quyết sự cố dưới áp lực | Nhanh chóng khoanh vùng và xử lý lỗi phát sinh trong lúc kiểm thử, demo | ✅ | ⬜ | ⬜ |
-| 6 | Tiếp thu góp ý | Lắng nghe nhận xét từ mentor, đồng đội và chuyển thành chỉnh sửa cụ thể | ✅ | ⬜ | ⬜ |
-| 7 | Đáp ứng thời hạn | Hoàn thành các phần cập nhật giao diện và prompt đúng mốc tiến độ | ✅ | ⬜ | ⬜ |
-| 8 | Kiến thức AWS nền tảng | Nắm được cách các dịch vụ AWS hỗ trợ ứng dụng web và luồng gọi AI | ⬜ | ✅ | ⬜ |
-| 9 | Đọc tài liệu kỹ thuật | Đọc hiểu tài liệu AWS và thư viện chính xác, không bỏ sót chi tiết | ⬜ | ✅ | ⬜ |
-| 10 | Viết tài liệu kỹ thuật | Ghi chép rõ ràng thay đổi giao diện, phiên bản prompt và hướng dẫn cho nhóm | ⬜ | ⬜ | ✅ |
-| 11 | Làm việc nhóm (Teamwork) | Trao đổi sớm với đồng đội, chia sẻ ngữ cảnh và đồng bộ giao diện/API nhịp nhàng | ⬜ | ⬜ | ✅ |
-| 12 | Kiểm thử đầu-cuối trước bàn giao | Rà soát kỹ các trạng thái biên trên giao diện trước khi ghép vào hệ thống | ⬜ | ✅ | ⬜ |
+| 1 | Kiến thức chuyên môn | Xây dựng giao diện, luồng tương tác Frontend và thiết kế AI prompt cho Ownword, đồng thời tiếp tục củng cố kiến thức AWS nền tảng | ✅ | ⬜ | ⬜ |
+| 2 | Khả năng tự học & nghiên cứu | Học nhanh trong tiến độ gấp, nhưng vẫn cần rèn thói quen đọc kỹ tài liệu AWS thay vì vội thử sai | ⬜ | ✅ | ⬜ |
+| 3 | Tính chủ động trong công việc | Tự chủ nhận việc, chủ động thử nghiệm prompt và phát hiện sớm lỗi giao diện | ✅ | ⬜ | ⬜ |
+| 4 | Kỷ luật & tuân thủ quy định | Giữ sự tập trung, hoàn thành đúng mốc tiến độ cho Frontend và prompt, đồng thời bám sát góp ý của mentor | ✅ | ⬜ | ⬜ |
+| 5 | Kỹ năng giao tiếp | Tiếp thu nhận xét tốt, nhưng cần viết tài liệu kỹ thuật rõ ràng hơn và chủ động trao đổi sớm khi có vướng mắc | ⬜ | ⬜ | ✅ |
+| 6 | Làm việc nhóm (Teamwork) | Hoàn thành tốt phần việc cá nhân, nhưng cần đồng bộ sớm hơn với các bạn Backend và hạ tầng để phối hợp giao diện/API nhịp nhàng | ⬜ | ⬜ | ✅ |
+| 7 | Năng lực giải quyết vấn đề | Khoanh vùng và xử lý lỗi nhanh dưới áp lực, tiêu biểu là khắc phục lỗi nghẽn request và hết quota người dùng khi kiểm thử | ✅ | ⬜ | ⬜ |
+| 8 | Đóng góp cho Workshop | Trực tiếp phát triển trải nghiệm người dùng Frontend, tinh chỉnh AI prompt và kiểm thử các trạng thái biên trước khi bàn giao, demo | ✅ | ⬜ | ⬜ |
 
 ## Đóng góp chính của mình cho Ownword
 

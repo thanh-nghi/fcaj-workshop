@@ -43,7 +43,7 @@ Khi bước vào phần thực hành prompt và kho tri thức ngay sau đó, m�
 
 ## Liên hệ với dự án Ownword
 
-Với Ownword, người học tiếng Anh cũng thường tự học vào nhiều khung giờ khác nhau và cần được hỗ trợ ngay mà không cần có người hướng dẫn trực sẵn. Lấy cảm hứng từ câu chuyện chatbot của anh leader IT, mình chú trọng hơn vào việc hoàn thiện giao diện và AI prompt sao cho các tác vụ quen thuộc — như mô tả ý để tìm từ hay nhận phản hồi luyện tập — luôn vận hành trơn tru theo yêu cầu mà vẫn kiểm soát tốt luồng request và quota.
+Với Ownword, người học tiếng Anh cũng thường tự học vào nhiều khung giờ khác nhau và cần được hỗ trợ ngay mà không cần có người hướng dẫn trực sẵn. Lấy cảm hứng từ câu chuyện chatbot của anh leader IT, mình chú trọng hơn vào việc hoàn thiện giao diện và AI prompt sao cho các tác vụ quen thuộc, như mô tả ý để tìm từ hay nhận phản hồi luyện tập, luôn vận hành trơn tru theo yêu cầu mà vẫn kiểm soát tốt luồng request và quota.
 
 ## Tài liệu tham khảo
 

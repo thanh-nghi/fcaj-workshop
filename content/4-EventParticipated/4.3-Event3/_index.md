@@ -24,17 +24,17 @@ The First Cloud AI Journey fireside chat with Dr. Werner Vogels was one of the m
 
 ### Learning broadly strengthens your own role
 
-One idea from Dr. Vogels that really stuck with me is that **learning broadly** does not dilute your expertise—it actually strengthens and deepens how you understand your own role. When you take the time to understand how neighboring roles work, you can see clearly how your piece of the system connects with everyone else's. As someone working mainly on frontend and AI prompts, learning how backend APIs, cloud limits, and deployment pipelines work makes my own decisions much stronger.
+One idea from Dr. Vogels that really stuck with me is that **learning broadly** does not dilute your expertise; it actually strengthens and deepens how you understand your own role. When you take the time to understand how neighboring roles work, you can see clearly how your piece of the system connects with everyone else's. As someone working mainly on frontend and AI prompts, learning how backend APIs, cloud limits, and deployment pipelines work makes my own decisions much stronger.
 
 ### Communication is the most underrated skill for engineers
 
-Another moment that caught my attention was when the host asked which skill is most underrated among engineers. Dr. Vogels answered without hesitation: **communication**. That answer hit close to home for me. Reflecting on my own internship experience, teamwork and writing clear documentation were the exact areas where I struggled most. Hearing Amazon's CTO point out communication as an essential engineering skill reminded me that writing good code is only half the job—explaining ideas, aligning with teammates, and listening well matter just as much.
+Another moment that caught my attention was when the host asked which skill is most underrated among engineers. Dr. Vogels answered without hesitation: **communication**. That answer hit close to home for me. Reflecting on my own internship experience, teamwork and writing clear documentation were the exact areas where I struggled most. Hearing Amazon's CTO point out communication as an essential engineering skill reminded me that writing good code is only half the job: explaining ideas, aligning with teammates, and listening well matter just as much.
 
 {{< event-photo file="fireside_2.jpg" alt="Dr. Werner Vogels speaking with the host during the fireside chat" caption="Dr. Werner Vogels sharing engineering lessons during the fireside chat." >}}
 
 ### AI in daily work and user stories as the root of everything
 
-Dr. Vogels also emphasized the growing role of AI in modern engineering work while grounding the entire conversation in a simple principle: **user stories are the root of everything**. No matter how advanced an AI model or cloud architecture is, its real value comes from solving an actual user problem. Every technical choice—whether a UI interaction, a prompt change, or an infrastructure decision—should trace back to the user story it serves.
+Dr. Vogels also emphasized the growing role of AI in modern engineering work while grounding the entire conversation in a simple principle: **user stories are the root of everything**. No matter how advanced an AI model or cloud architecture is, its real value comes from solving an actual user problem. Every technical choice, whether a UI interaction, a prompt change, or an infrastructure decision, should trace back to the user story it serves.
 
 ## How this connects to Ownword
 

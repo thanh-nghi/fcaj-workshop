@@ -8,7 +8,7 @@ pre: " <b> 3.1. </b> "
 
 # AMPLIFY, COGNITO, LAMBDA, S3: HOW DO THEY CONNECT?
 
-When learning AWS, one of the most important foundations is understanding how data actually flows between services in a real-world application. This blog walks through a practical serverless AI scenario—such as a teacher uploading a short text document so the system can generate questions with AI and display the results—to break down how AWS Amplify, Amazon Cognito, Amazon API Gateway, AWS Lambda, Amazon S3, Amazon DynamoDB, and Amazon Bedrock work together end to end.
+When learning AWS, one of the most important foundations is understanding how data actually flows between services in a real-world application. This blog walks through a practical serverless AI scenario, such as a teacher uploading a short text document so the system can generate questions with AI and display the results, to break down how AWS Amplify, Amazon Cognito, Amazon API Gateway, AWS Lambda, Amazon S3, Amazon DynamoDB, and Amazon Bedrock work together end to end.
 
 Key points to know:
 

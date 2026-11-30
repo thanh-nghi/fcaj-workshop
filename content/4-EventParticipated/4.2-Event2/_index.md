@@ -43,7 +43,7 @@ During the hands-on exercise right after, connecting that real-world story to pr
 
 ## How this connects to Ownword
 
-In Ownword, English learners also study on their own schedules and expect immediate support without waiting for a teacher. Inspired by the IT leader's chatbot story, I focused on shaping Ownword's frontend interactions and AI prompts so common learning tasks—like searching for a word from a rough description or getting quick practice feedback—can run reliably on demand, while keeping request flow and quota handling under control.
+In Ownword, English learners also study on their own schedules and expect immediate support without waiting for a teacher. Inspired by the IT leader's chatbot story, I focused on shaping Ownword's frontend interactions and AI prompts so common learning tasks, like searching for a word from a rough description or getting quick practice feedback, can run reliably on demand, while keeping request flow and quota handling under control.
 
 ## References
 

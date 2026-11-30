@@ -14,18 +14,14 @@ Looking back at the past three months, working under tight timelines pushed me t
 
 | No. | Criterion | What I assessed | Good | Fair | Average |
 | ---: | --- | --- | :---: | :---: | :---: |
-| 1 | Work ethic and commitment | Staying focused, putting in steady effort, and pushing through tough tasks | ✅ | ⬜ | ⬜ |
-| 2 | Initiative | Proactively picking up tasks, experimenting with prompts, and spotting UI issues early | ✅ | ⬜ | ⬜ |
-| 3 | Frontend implementation | Building responsive screens and user flows for Ownword | ✅ | ⬜ | ⬜ |
-| 4 | AI prompt design | Iterating on prompts to make vocabulary lookup and practice outputs more useful | ✅ | ⬜ | ⬜ |
-| 5 | Problem-solving under pressure | Investigating bugs quickly when features broke during testing and demos | ✅ | ⬜ | ⬜ |
-| 6 | Responding to mentor feedback | Listening to reviews and turning comments into product fixes | ✅ | ⬜ | ⬜ |
-| 7 | Meeting deadlines | Delivering assigned frontend and prompt updates on time | ✅ | ⬜ | ⬜ |
-| 8 | Understanding AWS fundamentals | Grasping how AWS services support our web app and AI requests | ⬜ | ✅ | ⬜ |
-| 9 | Reading technical documentation | Navigating AWS docs and library references accurately without rushing | ⬜ | ✅ | ⬜ |
-| 10 | Writing documentation | Recording design choices, setup notes, and prompt changes clearly for others | ⬜ | ⬜ | ✅ |
-| 11 | Teamwork and coordination | Syncing early with teammates, sharing context, and aligning interfaces smoothly | ⬜ | ⬜ | ✅ |
-| 12 | End-to-end testing habits | Checking edge cases across frontend states before handoff | ⬜ | ✅ | ⬜ |
+| 1 | Technical knowledge | Built responsive Ownword frontend flows and designed AI prompts, while continuing to strengthen hands-on AWS cloud fundamentals | ✅ | ⬜ | ⬜ |
+| 2 | Self-learning & research | Learned quickly under tight timelines, though I still need to read AWS documentation more carefully instead of rushing into trial-and-error | ⬜ | ✅ | ⬜ |
+| 3 | Proactiveness at work | Proactively picked up tasks, experimented with prompts, and spotted UI issues early | ✅ | ⬜ | ⬜ |
+| 4 | Discipline & compliance | Stayed focused, met assigned deadlines for frontend and prompt updates, and followed mentor feedback closely | ✅ | ⬜ | ⬜ |
+| 5 | Communication skills | Responded well to mentor reviews, but I need to write clearer technical documentation and share blockers or assumptions earlier | ⬜ | ⬜ | ✅ |
+| 6 | Teamwork | Took strong ownership of my own tasks, but I need to sync earlier with backend and infrastructure teammates to align interfaces smoothly | ⬜ | ⬜ | ✅ |
+| 7 | Problem-solving ability | Investigated bugs quickly under pressure, including tracing and resolving request bottlenecks and user quota exhaustion during testing | ✅ | ⬜ | ⬜ |
+| 8 | Contribution to the Workshop | Built Ownword's frontend user experience and AI prompt flows, and tested edge cases before handoff and demos | ✅ | ⬜ | ⬜ |
 
 ## My contributions to Ownword
 

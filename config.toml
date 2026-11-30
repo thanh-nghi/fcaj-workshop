@@ -17,7 +17,7 @@ home = [ "HTML", "RSS", "JSON"]
   # Git hub repo link
   editURL = ""
   description = ""
-  author = "thienlh@thienlu.com"
+  author = "Lê Phan Thanh Nghi"
   showVisitedLinks = true
   disableBreadcrumb = false
   disableNextPrev = false
@@ -31,7 +31,7 @@ languageName = "English"
 [[Languages.en.menu.shortcuts]]
 name = "<i class='fab fa-aws'></i> AWS Study Group - Blog"
 identifier = "AWS Study Group"
-url = "https://awsstudygroup.com"
+url = "https://www.facebook.com/groups/awsstudygroupfcj/"
 weight = 20
 
 [[Languages.en.menu.shortcuts]]
@@ -48,7 +48,7 @@ languageName = "Tiếng Việt"
 [[Languages.vi.menu.shortcuts]]
 name = "<i class='fab fa-aws'></i> AWS Study Group - Blog"
 identifier = "AWS Study Group"
-url = "http://awsstudygroup.com"
+url = "https://www.facebook.com/groups/awsstudygroupfcj/"
 weight = 20
 
 [[Languages.vi.menu.shortcuts]]

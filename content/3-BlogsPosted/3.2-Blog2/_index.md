@@ -12,7 +12,7 @@ Inspired by an AWS Storage Blog article on deploying **Amazon S3 Files with Terr
 
 Key points to know:
 
-* **What is Terraform?** An open-source Infrastructure as Code (IaC) tool created by HashiCorp that lets you define, provision, and manage cloud resources using declarative configuration files—making infrastructure version-controlled, repeatable, and reviewable.
+* **What is Terraform?** An open-source Infrastructure as Code (IaC) tool created by HashiCorp that lets you define, provision, and manage cloud resources using declarative configuration files, making infrastructure version-controlled, repeatable, and reviewable.
 * **Why use Terraform for Amazon S3 Files?** Provisioning S3 Files in production involves many interdependent components (VPC networking, multi-AZ mount targets, access points, KMS keys, IAM policies, and monitoring). Automating them with Terraform eliminates manual configuration drift across dev, staging, and production environments.
 * **Multi-AZ Network & High Availability:** The reference architecture deploys S3 Files Mount Targets (NFS v4.1+ over TCP port 2049) across private subnets in multiple Availability Zones (AZ A and AZ B).
 * **Flexible Compute Integration:** Supports mounting the S3 file system directly from **Amazon EC2** (root mount) as well as from **Amazon ECS (Fargate)** and **AWS Lambda** via **S3 Files Access Points** scoped to specific directories (e.g., `/app-data`) with fixed POSIX UID/GID identities.

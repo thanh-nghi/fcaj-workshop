@@ -8,7 +8,7 @@ pre: " <b> 3.1. </b> "
 
 # AMPLIFY, COGNITO, LAMBDA, S3: CHÚNG KẾT NỐI VỚI NHAU RA SAO?
 
-Khi bắt đầu học AWS, việc hiểu rõ đường đi của dữ liệu giữa các dịch vụ trong một ứng dụng thực tế là bước nền tảng rất quan trọng. Bài viết này minh họa qua một bài lab gần gũi: giáo viên tải lên một tệp văn bản ngắn, hệ thống sử dụng AI để tạo câu hỏi rồi trả kết quả về giao diện—qua đó làm rõ cách AWS Amplify, Amazon Cognito, Amazon API Gateway, AWS Lambda, Amazon S3, Amazon DynamoDB và Amazon Bedrock liên kết với nhau.
+Khi bắt đầu học AWS, việc hiểu rõ đường đi của dữ liệu giữa các dịch vụ trong một ứng dụng thực tế là bước nền tảng rất quan trọng. Bài viết này minh họa qua một bài lab gần gũi: giáo viên tải lên một tệp văn bản ngắn, hệ thống sử dụng AI để tạo câu hỏi rồi trả kết quả về giao diện, qua đó làm rõ cách AWS Amplify, Amazon Cognito, Amazon API Gateway, AWS Lambda, Amazon S3, Amazon DynamoDB và Amazon Bedrock liên kết với nhau.
 
 Các điểm chính cần nắm:
 
